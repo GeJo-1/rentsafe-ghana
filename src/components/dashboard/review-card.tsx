@@ -19,6 +19,7 @@ export function ReviewCard({ db, me, payment, label }: { db: Database; me: strin
         {payment.method}, {day(payment.from)} to {day(payment.to)}
         {payment.reference && `, ref ${payment.reference}`}
       </p>
+      {payment.evidence && <p className="mt-1 text-sm font-medium">Evidence: {payment.evidence.name}</p>}
 
       {step === "choose" && (
         <div className="mt-4 flex gap-3">

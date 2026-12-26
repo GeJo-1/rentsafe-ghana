@@ -2,8 +2,8 @@ import { day } from "@/lib/domain/format";
 import { statusOf } from "@/lib/domain/rules";
 import type { Database, Tenancy } from "@/lib/domain/types";
 
-// Twelve months around the demo date.
-const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2026, 6 + i, 1)));
+// Eighteen months around the demo date.
+const months = Array.from({ length: 18 }, (_, i) => new Date(Date.UTC(2026, 6 + i, 1)));
 
 const looks = {
   Acknowledged: "bg-primary shadow-[0_4px_0_var(--edge-primary)]",
@@ -27,7 +27,7 @@ export function RentCover({ db, rows }: { db: Database; rows: { tenancy: Tenancy
         {rows.map(({ tenancy, label }) => (
           <div key={tenancy.id}>
             <p className="mb-2 text-sm font-semibold">{label}</p>
-            <ol className="grid grid-cols-12 gap-1">
+            <ol className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-0.5 sm:gap-1">
               {months.map((month) => {
                 const date = month.toISOString().slice(0, 10);
                 const payment = db.payments
@@ -44,8 +44,8 @@ export function RentCover({ db, rows }: { db: Database; rows: { tenancy: Tenancy
       </div>
       <div aria-hidden className="mt-3 flex justify-between text-xs text-muted">
         <span>Jul 2026</span>
-        <span>Jan 2027</span>
-        <span>Jun 2027</span>
+        <span>Apr 2027</span>
+        <span>Dec 2027</span>
       </div>
       <ul className="mt-4 flex flex-wrap gap-4 text-xs text-muted">
         {legend.map(([name, look]) => (

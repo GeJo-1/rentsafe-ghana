@@ -27,6 +27,7 @@ export type Payment = {
   reference?: string;
   recordedBy: string;
   recordedAt: string;
+  evidence?: { name: string; size: number }; // file details only, until there is real storage
   corrects?: string; // id of the entry this one replaces
 };
 
@@ -47,6 +48,9 @@ export type Maintenance = {
   priority: "Low" | "Medium" | "High";
   status: "Submitted" | "Under review" | "Approved" | "In progress" | "Completed" | "Closed";
   openedAt: string;
+  category?: string;
+  description?: string;
+  photos?: string[];
 };
 
 export type Inspection = { id: string; tenancyId: string; type: "Move-in" | "Periodic" | "Move-out"; date: string };

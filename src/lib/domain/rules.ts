@@ -109,3 +109,37 @@ export function activityFor(db: Database, personId: string): Activity[] {
   const repairs = db.maintenance.map((m) => ({ id: m.id, at: m.openedAt, tenancyId: m.tenancyId, personId: undefined, text: `Repair opened: ${m.title}` }));
   return [...payments, ...responses, ...repairs].filter((a) => mine.has(a.tenancyId)).sort((a, b) => b.at.localeCompare(a.at));
 }
+
+/** The last day of a period of whole months, never running past the end of the tenancy. */
+export function periodEnd(from: string, months: number, tenancyEnd: string): string {
+  const date = new Date(`${from}T00:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + months);
+  date.setUTCDate(date.getUTCDate() - 1);
+  const end = date.toISOString().slice(0, 10);
+  return end < tenancyEnd ? end : tenancyEnd;
+}
+
+export type NewPayment = Pick<Payment, "tenancyId" | "amount" | "method" | "from" | "to" | "reference" | "evidence">;
+
+export function recordPayment(db: Database, personId: string, input: NewPayment, at = new Date().toISOString()): Database {
+  const tenancy = db.tenancies.find((t) => t.id === input.tenancyId);
+  if (!tenancy || !sideOf(db, personId, tenancy.id)) throw new Error("This is not your tenancy.");
+  if (!Number.isInteger(input.amount) || input.amount <= 0) throw new Error("Enter an amount above zero.");
+  if (input.from > input.to || input.from < tenancy.start || input.to > tenancy.end) throw new Error("The period must fall inside the tenancy.");
+  const overlaps = db.payments.some((p) => {
+    const status = statusOf(db, p.id);
+    return p.tenancyId === tenancy.id && status !== "Disputed" && status !== "Corrected" && p.from <= input.to && input.from <= p.to;
+  });
+  if (overlaps) throw new Error("A payment is already recorded for some of these months.");
+  const payment: Payment = { ...input, id: `p${db.payments.length + 1}`, recordedBy: personId, recordedAt: at };
+  return { ...db, payments: [...db.payments, payment] };
+}
+
+export type NewRepair = { tenancyId: string; title: string; category: string; description: string; priority: "Low" | "Medium" | "High"; photos: string[] };
+
+export function reportRepair(db: Database, personId: string, input: NewRepair, at = new Date().toISOString()): Database {
+  if (!sideOf(db, personId, input.tenancyId)) throw new Error("This is not your tenancy.");
+  if (!input.title.trim()) throw new Error("Describe the problem in a few words.");
+  const repair = { ...input, title: input.title.trim(), id: `m${db.maintenance.length + 1}`, status: "Submitted" as const, openedAt: at.slice(0, 10) };
+  return { ...db, maintenance: [...db.maintenance, repair] };
+}
