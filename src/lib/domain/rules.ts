@@ -81,3 +81,31 @@ export function advanceWarning(tenancy: Pick<Tenancy, "start" | "end" | "advance
     ? `More than ${ADVANCE_LIMIT_MONTHS} months' advance is above the legal limit for this tenancy.`
     : null;
 }
+
+export function isActive(tenancy: Tenancy, today: string): boolean {
+  return tenancy.start <= today && today <= tenancy.end;
+}
+
+/** The first day that no recorded payment covers, or null if the whole term is covered. */
+export function uncoveredFrom(db: Database, tenancy: Tenancy): string | null {
+  const covered = paidUpTo(db, tenancy);
+  if (!covered) return tenancy.start;
+  return covered >= tenancy.end ? null : dayAfter(covered);
+}
+
+export type Activity = { id: string; at: string; tenancyId: string; personId?: string; text: string };
+
+/** A newest-first trail built from the records themselves. */
+export function activityFor(db: Database, personId: string): Activity[] {
+  const mine = new Set(tenanciesFor(db, personId).map((t) => t.id));
+  const payments = db.payments.map((p) => ({ id: p.id, at: p.recordedAt, tenancyId: p.tenancyId, personId: p.recordedBy, text: "recorded a payment" }));
+  const responses = db.responses.map((r) => ({
+    id: r.id,
+    at: r.at,
+    tenancyId: db.payments.find((p) => p.id === r.paymentId)!.tenancyId,
+    personId: r.by,
+    text: `${r.kind} a payment`,
+  }));
+  const repairs = db.maintenance.map((m) => ({ id: m.id, at: m.openedAt, tenancyId: m.tenancyId, personId: undefined, text: `Repair opened: ${m.title}` }));
+  return [...payments, ...responses, ...repairs].filter((a) => mine.has(a.tenancyId)).sort((a, b) => b.at.localeCompare(a.at));
+}
