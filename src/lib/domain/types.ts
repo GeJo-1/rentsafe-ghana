@@ -1,0 +1,63 @@
+// The shapes of everything RentSafe stores. Money is in pesewas (GH₵ 1 = 100) to avoid rounding errors.
+export type Role = "landlord" | "tenant" | "manager";
+
+export type Person = { id: string; name: string; role: Role };
+
+export type Property = { id: string; name: string; area: string; ownerId: string; managerId?: string };
+
+export type Unit = { id: string; propertyId: string; name: string };
+
+export type Tenancy = {
+  id: string;
+  unitId: string;
+  tenantId: string;
+  start: string; // dates are written YYYY-MM-DD
+  end: string;
+  monthlyRent: number;
+  advanceMonths: number;
+};
+
+export type Payment = {
+  id: string;
+  tenancyId: string;
+  amount: number;
+  method: "Mobile Money" | "Bank transfer" | "Cash";
+  from: string;
+  to: string;
+  reference?: string;
+  recordedBy: string;
+  recordedAt: string;
+  corrects?: string; // id of the entry this one replaces
+};
+
+// Responses are only ever added. Nothing is edited or deleted.
+export type Response = {
+  id: string;
+  paymentId: string;
+  by: string;
+  at: string;
+  kind: "acknowledged" | "disputed";
+  note?: string;
+};
+
+export type Maintenance = {
+  id: string;
+  tenancyId: string;
+  title: string;
+  priority: "Low" | "Medium" | "High";
+  status: "Submitted" | "Under review" | "Approved" | "In progress" | "Completed" | "Closed";
+  openedAt: string;
+};
+
+export type Inspection = { id: string; tenancyId: string; type: "Move-in" | "Periodic" | "Move-out"; date: string };
+
+export type Database = {
+  people: Person[];
+  properties: Property[];
+  units: Unit[];
+  tenancies: Tenancy[];
+  payments: Payment[];
+  responses: Response[];
+  maintenance: Maintenance[];
+  inspections: Inspection[];
+};

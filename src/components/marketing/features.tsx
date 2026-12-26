@@ -6,7 +6,7 @@ import { IconTile, type IconName } from "@/components/icons";
 type Feature = { id: string; icon: IconName; name: string; summary: string; rows: [string, string][] };
 
 const features: Feature[] = [
-  { id: "agreement", icon: "agreement", name: "Tenancy agreements", summary: "Keep the signed agreement and its key terms where both sides can read them.", rows: [["Term", "1 Jan to 31 Dec 2027"], ["Rent", "GH₵ 1,200 a month"], ["Advance", "6 months"]] },
+  { id: "agreement", icon: "agreement", name: "Tenancy agreements", summary: "Keep the signed agreement and its key terms where both sides can read them.", rows: [["Term", "1 Jan 2026 to 31 Dec 2027"], ["Rent", "GH₵ 1,200 a month"], ["Advance", "6 months"]] },
   { id: "payments", icon: "payment", name: "Rent payment records", summary: "Every payment shows its amount, method and the months it covers.", rows: [["Amount", "GH₵ 7,200.00"], ["Method", "Mobile Money"], ["Paid up to", "30 June 2027"]] },
   { id: "evidence", icon: "evidence", name: "Payment evidence", summary: "Attach receipts and transaction references to the payment they support.", rows: [["Receipt", "momo-receipt.jpg"], ["Reference", "SAMPLE-4821"], ["Network check", "Not verified by RentSafe"]] },
   { id: "inspections", icon: "inspection", name: "Property inspections", summary: "Record the condition of each room at move-in and move-out.", rows: [["Living room", "Good"], ["Kitchen", "Cracked floor tile"], ["Photos", "6 attached"]] },
