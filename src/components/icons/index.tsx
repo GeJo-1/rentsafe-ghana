@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 // Each icon has a soft "tint" shape and a crisp "line" drawing on a 24x24 grid.
 // The signature is the cut top-right corner, like a folded page.
 const icons = {
+  dashboard: { tint: "M4 4h7v9H4zM14 11h4l2 2v7h-6z", line: "M4 4h7v9H4zM4 16h7v4H4zM14 4h6v4h-6zM14 11h4l2 2v7h-6z" },
   property: { tint: "M5 8h9l3 3v10H5z", line: "M3 21h18M5 21V4h10l4 4v13M9 9h2M9 13h2M14 13h1M10 21v-4h4v4" },
   unit: { tint: "M7 5h8l2 2v14H7z", line: "M4 21h16M6 21V3h9l3 3v15M14.5 12.5h.01" },
   landlord: { tint: "M4 21c0-4 3-6 6-6s6 2 6 6z", line: "M4 21c0-4 3-6 6-6s6 2 6 6M10 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8M18 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M18 9v6M18 13h2" },

@@ -1,0 +1,29 @@
+import type { IconName } from "@/components/icons";
+import type { Role } from "@/lib/domain/types";
+
+export type NavItem = { label: string; icon: IconName; href?: string }; // no href means not built yet
+
+export const demoUser: Record<Role, string> = { landlord: "ama", tenant: "kofi", manager: "yaw" };
+
+const item = (label: string, icon: IconName, href?: string): NavItem => ({ label, icon, href });
+
+export const nav: Record<Role, NavItem[]> = {
+  landlord: [
+    item("Dashboard", "dashboard", "/landlord/dashboard"), item("Properties", "property"), item("Units", "unit"), item("Tenants", "tenant"),
+    item("Tenancies", "agreement"), item("Payments", "payment"), item("Maintenance", "maintenance"), item("Inspections", "inspection"),
+    item("Documents", "documents"), item("Issues", "disputed"), item("Activity", "timeline"), item("Reports", "report"),
+    item("Messages", "message"), item("Notifications", "notification"), item("Team", "manager"), item("Settings", "settings"),
+  ],
+  tenant: [
+    item("Dashboard", "dashboard", "/tenant/dashboard"), item("Property", "property"), item("Tenancy", "agreement"), item("Payments", "payment"),
+    item("Maintenance", "maintenance"), item("Inspections", "inspection"), item("Documents", "documents"), item("Records", "shared"),
+    item("Acknowledgements", "acknowledged"), item("Issues", "disputed"), item("Messages", "message"), item("Notifications", "notification"),
+    item("Settings", "settings"),
+  ],
+  manager: [
+    item("Dashboard", "dashboard", "/manager/dashboard"), item("Properties", "property"), item("Units", "unit"), item("Tenants", "tenant"),
+    item("Tenancies", "agreement"), item("Payments", "payment"), item("Maintenance", "maintenance"), item("Inspections", "inspection"),
+    item("Documents", "documents"), item("Issues", "disputed"), item("Reports", "report"), item("Activity", "timeline"),
+    item("Team", "manager"), item("Permissions", "security"), item("Settings", "settings"),
+  ],
+};
