@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/geologica";
 import "./globals.css";
 
 export const metadata: Metadata = {

@@ -41,10 +41,22 @@ export function Icon({ name, size = 24, label, ...props }: IconProps) {
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
+      overflow="visible"
       {...props}
     >
-      <path d={tint} className="fill-teal" opacity={0.22} />
+      {/* side of the block, then its front face */}
+      <path d={tint} transform="translate(1.8 1.8)" fill="var(--tile-side)" />
+      <path d={tint} fill="var(--tile-face)" />
       <path d={line} stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+// The icon mounted on a solid, rounded block.
+export function IconTile({ name, size = 56 }: { name: IconName; size?: number }) {
+  return (
+    <span className="icon-tile" style={{ width: size, height: size, borderRadius: size * 0.28 }}>
+      <Icon name={name} size={size * 0.6} />
+    </span>
   );
 }

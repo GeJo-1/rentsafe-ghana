@@ -1,4 +1,6 @@
+import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Tilt } from "@/components/ui/tilt";
 
 const swatches = [
   ["Ink", "bg-ink"],
@@ -25,14 +27,15 @@ export default function DesignPage() {
           <p className="mt-5 max-w-md text-lg text-muted">
             One place for agreements, payments and property condition, seen by both sides.
           </p>
-          <button className="mt-8 rounded-lg bg-primary px-6 py-3 font-semibold text-on-primary transition hover:-translate-y-0.5 active:translate-y-0">
+          <button className="btn-3d mt-8 rounded-lg px-6 py-3 font-semibold">
             Get Started
           </button>
         </div>
 
-        <div className="relative">
-          <div aria-hidden className="absolute inset-0 rotate-3 rounded-2xl border border-line bg-surface" />
-          <article className="relative rounded-2xl rounded-tr-none border border-line bg-surface p-7 shadow-sheet">
+        <Tilt>
+          <div aria-hidden className="slab absolute inset-0 rounded-2xl [transform:translateZ(-60px)_rotate(6deg)]" />
+          <div aria-hidden className="slab absolute inset-0 rounded-2xl [transform:translateZ(-30px)_rotate(3deg)]" />
+          <article className="slab relative rounded-2xl p-7">
             <p className="text-sm text-muted">Rent payment, East Legon, Unit B2</p>
             <p className="mt-2 font-display text-4xl font-bold tabular-nums">GH₵ 7,200.00</p>
             <p className="mt-1 text-sm text-muted">Covers January to June 2027</p>
@@ -40,13 +43,16 @@ export default function DesignPage() {
               Awaiting acknowledgement
             </p>
           </article>
-        </div>
+          <div className="slab absolute -right-3 -top-9 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold [transform:translateZ(70px)]">
+            <IconTile name="evidence" size={36} /> Receipt attached
+          </div>
+        </Tilt>
       </section>
 
       <section className="mt-20 grid grid-cols-3 gap-4 sm:grid-cols-6">
         {swatches.map(([name, colour]) => (
           <div key={name}>
-            <div className={`h-16 rounded-lg border border-line ${colour}`} />
+            <div className={`h-16 rounded-lg border border-line shadow-[0_6px_0_var(--edge)] ${colour}`} />
             <p className="mt-2 text-sm text-muted">{name}</p>
           </div>
         ))}

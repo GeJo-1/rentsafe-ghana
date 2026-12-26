@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/icons";
+import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { sections } from "./sections";
 
@@ -38,14 +38,14 @@ export function SiteHeader() {
   }, []);
 
   const brand = (
-    <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold">
-      <Icon name="shared" size={28} className="text-primary" />
+    <Link href="/" className="flex items-center gap-3 font-display text-xl font-bold">
+      <IconTile name="shared" size={34} />
       RentSafe
     </Link>
   );
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/85 shadow-[0_8px_24px_-18px_rgb(0_0_0/0.5)] backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         {brand}
 
@@ -67,7 +67,7 @@ export function SiteHeader() {
           <Link href="/coming-soon" className="text-sm font-semibold hover:text-primary">
             Log in
           </Link>
-          <Link href="/coming-soon" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition active:scale-95">
+          <Link href="/coming-soon" className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">
             Get Started
           </Link>
         </div>
@@ -77,7 +77,7 @@ export function SiteHeader() {
           aria-label="Open menu"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="rounded-lg border border-line p-2.5 lg:hidden"
+          className="slab rounded-lg p-2.5 lg:hidden"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
             <path d="M4 7h16M4 12h16M10 17h10" />
@@ -92,7 +92,7 @@ export function SiteHeader() {
       >
         <div className="flex h-16 items-center justify-between border-b border-line px-5">
           {brand}
-          <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()} className="rounded-lg border border-line p-2.5">
+          <button type="button" aria-label="Close menu" onClick={() => menu.current?.close()} className="slab rounded-lg p-2.5">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -112,7 +112,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex flex-col items-start gap-4 px-5 pb-8">
           <ThemeToggle />
-          <Link href="/coming-soon" className="w-full rounded-lg bg-primary py-3 text-center font-semibold text-on-primary">
+          <Link href="/coming-soon" className="w-full btn-3d rounded-lg py-3 text-center font-semibold">
             Get Started
           </Link>
           <Link href="/coming-soon" className="w-full rounded-lg border border-line py-3 text-center font-semibold">

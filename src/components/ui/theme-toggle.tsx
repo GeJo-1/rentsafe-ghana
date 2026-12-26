@@ -54,7 +54,7 @@ export function ThemeToggle() {
   }, []);
 
   return (
-    <div role="group" aria-label="Colour theme" className="inline-flex rounded-full border border-line bg-surface p-1">
+    <div role="group" aria-label="Colour theme" className="inline-flex rounded-full well border border-line p-1">
       {options.map((option) => (
         <button
           key={option}
@@ -62,7 +62,7 @@ export function ThemeToggle() {
           aria-pressed={theme === option}
           onClick={() => choose(option)}
           className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize transition active:scale-95 ${
-            theme === option ? "bg-primary text-on-primary" : "text-muted hover:text-ink"
+            theme === option ? "btn-3d" : "text-muted hover:text-ink"
           }`}
         >
           {option}
