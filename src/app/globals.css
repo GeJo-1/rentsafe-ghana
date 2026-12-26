@@ -64,3 +64,14 @@ body {
     animation: none !important;
   }
 }
+
+/* Glide to sections, and stop the page scrolling behind the open menu. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
