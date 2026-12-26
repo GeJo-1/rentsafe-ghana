@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f6f8f6;
+  --surface: #ffffff;
+  --ink: #102a43;
+  --muted: #486581;
+  --line: #d9e2dc;
+  --primary: #0b7458;
+  --on-primary: #ffffff;
+  --teal: #16a3a0;
+  --warn: #8a5a00;
+  --danger: #a8322a;
+  --shadow: 0 1px 2px rgb(16 42 67 / 0.06), 0 18px 40px -18px rgb(16 42 67 / 0.25);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1522;
+  --surface: #122235;
+  --ink: #e6eef2;
+  --muted: #9fb3c4;
+  --line: #223a52;
+  --primary: #3cc79a;
+  --on-primary: #06251b;
+  --teal: #4fd1cb;
+  --warn: #e5b454;
+  --danger: #f08a80;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 22px 44px -18px rgb(0 0 0 / 0.7);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-teal: var(--teal);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --shadow-sheet: var(--shadow);
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
