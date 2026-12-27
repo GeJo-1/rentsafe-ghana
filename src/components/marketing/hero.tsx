@@ -12,7 +12,7 @@ export function Hero() {
           One place for Ghana’s renters, landlords and property managers to keep tenancy records, with student accommodation on the way.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
-          <Link href="/coming-soon" className="btn-3d rounded-xl px-6 py-3.5 font-semibold">
+          <Link href="/register" className="btn-3d rounded-xl px-6 py-3.5 font-semibold">
             Get Started
           </Link>
           <a href="#choose" className="slab rounded-xl px-6 py-3.5 font-semibold">

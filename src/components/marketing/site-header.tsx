@@ -42,10 +42,10 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
-          <Link href="/coming-soon" className="text-sm font-semibold hover:text-primary">
+          <Link href="/login" className="text-sm font-semibold hover:text-primary">
             Sign In
           </Link>
-          <Link href="/coming-soon" className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">
+          <Link href="/register" className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">
             Get Started
           </Link>
         </div>
@@ -85,10 +85,10 @@ export function SiteHeader() {
         </nav>
         <div className="flex flex-col items-start gap-4 px-5 pb-8">
           <ThemeToggle />
-          <Link href="/coming-soon" className="w-full btn-3d rounded-lg py-3 text-center font-semibold">
+          <Link href="/register" className="w-full btn-3d rounded-lg py-3 text-center font-semibold">
             Get Started
           </Link>
-          <Link href="/coming-soon" className="w-full rounded-lg border border-line py-3 text-center font-semibold">
+          <Link href="/login" className="w-full rounded-lg border border-line py-3 text-center font-semibold">
             Sign In
           </Link>
         </div>

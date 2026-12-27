@@ -81,7 +81,7 @@ export function Closing() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="slab rounded-3xl px-6 py-14 text-center">
           <h2 className="mx-auto max-w-2xl font-display text-3xl font-bold text-balance sm:text-5xl">Write it down once. Agree on what happened.</h2>
-          <Link href="/coming-soon" className="btn-3d mt-9 inline-block rounded-xl px-7 py-4 font-semibold">
+          <Link href="/register" className="btn-3d mt-9 inline-block rounded-xl px-7 py-4 font-semibold">
             Create your account
           </Link>
         </div>
