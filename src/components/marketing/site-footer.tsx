@@ -3,7 +3,7 @@ import { IconTile } from "@/components/icons";
 
 const groups: [string, [string, string][]][] = [
   ["Product", [["Features", "/#features"], ["How it works", "/#how-it-works"], ["Security", "/#security"], ["FAQs", "/#faq"], ["Rights and responsibilities", "/rights"]]],
-  ["Who it is for", [["For Landlords", "/#landlords"], ["For Tenants", "/#tenants"], ["For Property Managers", "/manager/dashboard"], ["For Students (planned)", "/#students"]]],
+  ["Who it is for", [["For Landlords", "/#landlords"], ["For Tenants", "/#tenants"], ["For Property Managers", "/#managers"], ["For Students (planned)", "/#students"]]],
   ["Company", [["About", "/coming-soon"], ["Contact", "/coming-soon"], ["Privacy Policy", "/coming-soon"], ["Terms of Service", "/coming-soon"]]],
 ];
 
