@@ -78,7 +78,12 @@ export type IssueEvent = { by: string; at: string; kind: "message" | "action" | 
 
 export type Issue = { id: string; tenancyId: string; category: string; title: string; description: string; raisedBy: string; raisedAt: string; events: IssueEvent[] };
 
+export type Message = { id: string; tenancyId: string; by: string; at: string; text: string };
+
 export type Database = {
+  messages?: Message[];
+  muted?: Record<string, string[]>;
+  seen?: Record<string, string>;
   issues?: Issue[];
   documents?: Doc[];
   people: Person[];

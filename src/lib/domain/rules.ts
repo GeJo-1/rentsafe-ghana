@@ -310,3 +310,25 @@ export function addIssueEvent(db: Database, personId: string, issueId: string, k
   const event: IssueEvent = { by: personId, at, kind, text: text.trim(), due: kind === "action" ? due : undefined };
   return { ...db, issues: db.issues!.map((i) => (i.id === issueId ? { ...i, events: [...i.events, event] } : i)) };
 }
+
+export function sendMessage(db: Database, personId: string, tenancyId: string, text: string, at = new Date().toISOString()): Database {
+  if (!sideOf(db, personId, tenancyId)) throw new Error("This is not your tenancy.");
+  if (!text.trim()) throw new Error("Write a message first.");
+  const messages = db.messages ?? [];
+  return { ...db, messages: [...messages, { id: `msg${messages.length + 1}`, tenancyId, by: personId, at, text: text.trim() }] };
+}
+
+export type Notice = { id: string; at: string; tenancyId: string; kind: "Payments" | "Repairs" | "Messages"; text: string };
+
+/** What other people did on your tenancies, newest first, minus anything you have switched off. */
+export function noticesFor(db: Database, personId: string): Notice[] {
+  const name = (id?: string) => db.people.find((p) => p.id === id)?.name;
+  const trail: Notice[] = activityFor(db, personId)
+    .filter((a) => a.personId !== personId)
+    .map((a) => (a.personId ? { id: a.id, at: a.at, tenancyId: a.tenancyId, kind: "Payments", text: `${name(a.personId)} ${a.text}` } : { id: a.id, at: a.at, tenancyId: a.tenancyId, kind: "Repairs", text: a.text }));
+  const mail: Notice[] = (db.messages ?? [])
+    .filter((m) => m.by !== personId && sideOf(db, personId, m.tenancyId))
+    .map((m) => ({ id: m.id, at: m.at, tenancyId: m.tenancyId, kind: "Messages", text: `${name(m.by)} sent a message` }));
+  const muted = db.muted?.[personId] ?? [];
+  return [...trail, ...mail].filter((n) => !muted.includes(n.kind)).sort((a, b) => b.at.localeCompare(a.at));
+}
