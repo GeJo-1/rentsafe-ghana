@@ -1,4 +1,4 @@
-import type { Database, DocCategory, Payment, Response, Room, Tenancy } from "./types";
+import type { Database, DocCategory, Issue, IssueEvent, Payment, Response, Room, Tenancy } from "./types";
 
 export const ADVANCE_LIMIT_MONTHS = 6;
 
@@ -273,4 +273,40 @@ export function addDocument(db: Database, personId: string, input: Pick<LibraryI
   if (!input.title.trim() || !input.data) throw new Error("Choose a file and give it a title.");
   const documents = db.documents ?? [];
   return { ...db, documents: [...documents, { ...input, title: input.title.trim(), data: input.data, id: `d${documents.length + 1}`, by: personId, at }] };
+}
+
+export function issueStatus(db: Database, issue: Issue): string {
+  const last = issue.events.at(-1);
+  if (!last) return "Submitted";
+  const fixed = { close: "Closed", accept: "Resolved", propose: "Under Review", reject: "Action Required", action: "Action Required", escalate: "Escalated" } as const;
+  if (last.kind !== "message") return fixed[last.kind];
+  return sideOf(db, last.by, issue.tenancyId) === sideOf(db, issue.raisedBy, issue.tenancyId) ? "Awaiting Response" : "Under Review";
+}
+
+export function raiseIssue(db: Database, personId: string, input: Pick<Issue, "tenancyId" | "category" | "title" | "description">, at = new Date().toISOString()): Database {
+  if (!sideOf(db, personId, input.tenancyId)) throw new Error("This is not your tenancy.");
+  if (!input.title.trim() || !input.description.trim()) throw new Error("Add a title and say what happened.");
+  const issues = db.issues ?? [];
+  const id = `RS-${at.slice(0, 4)}-${String(issues.length + 1).padStart(4, "0")}`;
+  return { ...db, issues: [...issues, { ...input, id, raisedBy: personId, raisedAt: at, events: [] }] };
+}
+
+/** Which next steps are open to this person. */
+export function issueSteps(db: Database, personId: string, issue: Issue): IssueEvent["kind"][] {
+  const side = sideOf(db, personId, issue.tenancyId);
+  const last = issue.events.at(-1);
+  if (!side || last?.kind === "close") return [];
+  if (last?.kind === "accept") return ["close"];
+  // A proposed resolution is answered by the other side.
+  if (last?.kind === "propose") return side === sideOf(db, last.by, issue.tenancyId) ? ["message"] : ["accept", "reject", "message"];
+  return ["message", "action", "propose", "escalate"];
+}
+
+export function addIssueEvent(db: Database, personId: string, issueId: string, kind: IssueEvent["kind"], text = "", due?: string, at = new Date().toISOString()): Database {
+  const issue = db.issues?.find((i) => i.id === issueId);
+  if (!issue || !issueSteps(db, personId, issue).includes(kind)) throw new Error("That step is not open to you.");
+  if (!text.trim() && !["accept", "close"].includes(kind)) throw new Error("Write something first.");
+  if (kind === "action" && !due) throw new Error("Choose a due date.");
+  const event: IssueEvent = { by: personId, at, kind, text: text.trim(), due: kind === "action" ? due : undefined };
+  return { ...db, issues: db.issues!.map((i) => (i.id === issueId ? { ...i, events: [...i.events, event] } : i)) };
 }

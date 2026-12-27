@@ -74,7 +74,12 @@ export type DocCategory = "Agreement" | "Receipt" | "Photo" | "Notice" | "Other"
 
 export type Doc = { id: string; tenancyId: string; title: string; category: DocCategory; data: string; by: string; at: string; privateToSide?: boolean };
 
+export type IssueEvent = { by: string; at: string; kind: "message" | "action" | "propose" | "accept" | "reject" | "escalate" | "close"; text: string; due?: string };
+
+export type Issue = { id: string; tenancyId: string; category: string; title: string; description: string; raisedBy: string; raisedAt: string; events: IssueEvent[] };
+
 export type Database = {
+  issues?: Issue[];
   documents?: Doc[];
   people: Person[];
   properties: Property[];
