@@ -55,6 +55,7 @@ export type Maintenance = {
   category?: string;
   description?: string;
   photos?: string[];
+  updates?: { by: string; at: string; status: string; note: string }[];
 };
 
 export type Inspection = { id: string; tenancyId: string; type: "Move-in" | "Periodic" | "Move-out"; date: string };

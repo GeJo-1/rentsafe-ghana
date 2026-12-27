@@ -216,3 +216,15 @@ export function updateProperty(db: Database, personId: string, propertyId: strin
   if (!name.trim() || !area.trim()) throw new Error("Enter a name and a location.");
   return { ...db, properties: db.properties.map((p) => (p.id === propertyId ? { ...p, name: name.trim(), area: area.trim() } : p)) };
 }
+
+export const REPAIR_STAGES = ["Submitted", "Under review", "Approved", "In progress", "Completed", "Closed"] as const;
+
+/** Moves a repair one stage forward and records who did it. */
+export function advanceRepair(db: Database, personId: string, repairId: string, note = "", at = new Date().toISOString()): Database {
+  const repair = db.maintenance.find((m) => m.id === repairId);
+  if (!repair || sideOf(db, personId, repair.tenancyId) !== "landlord") throw new Error("Only the landlord's side can update a repair.");
+  const status = REPAIR_STAGES[REPAIR_STAGES.indexOf(repair.status) + 1];
+  if (!status) throw new Error("This repair is already closed.");
+  const updates = [...(repair.updates ?? []), { by: personId, at, status, note: note.trim() }];
+  return { ...db, maintenance: db.maintenance.map((m) => (m.id === repairId ? { ...m, status, updates } : m)) };
+}

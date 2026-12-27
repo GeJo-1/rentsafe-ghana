@@ -124,6 +124,7 @@ export default function TenantDashboard() {
                 <li key={repair.id} className="well rounded-xl p-3">
                   <p className="text-sm font-semibold">{repair.title}</p>
                   <p className="text-xs text-muted">{repair.status}, {repair.priority.toLowerCase()} priority</p>
+                  {repair.updates?.at(-1)?.note && <p className="text-xs">“{repair.updates.at(-1)!.note}”</p>}
                 </li>
               ))}
             </ul>

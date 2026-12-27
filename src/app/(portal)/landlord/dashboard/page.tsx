@@ -3,6 +3,7 @@
 import { ActivityList } from "@/components/dashboard/activity-list";
 import { Panel } from "@/components/dashboard/panel";
 import { RentCover } from "@/components/dashboard/rent-cover";
+import { RepairList } from "@/components/dashboard/repair-list";
 import { ReviewCard } from "@/components/dashboard/review-card";
 import { IconTile, type IconName } from "@/components/icons";
 import { resetData, useDatabase } from "@/lib/data/store";
@@ -114,15 +115,7 @@ export default function LandlordDashboard() {
           </Panel>
 
           <Panel id="repairs" title="Open repairs">
-            <ul className="space-y-3">
-              {repairs.map((repair) => (
-                <li key={repair.id} className="well rounded-xl p-3">
-                  <p className="text-sm font-semibold">{repair.title}</p>
-                  <p className="text-xs text-muted">{repair.status}, {repair.priority.toLowerCase()} priority</p>
-                  <p className="text-xs text-muted">{label(repair.tenancyId)}</p>
-                </li>
-              ))}
-            </ul>
+            <RepairList db={db} me={ME} repairs={repairs} label={label} />
           </Panel>
 
           <Panel title="Inspections">
