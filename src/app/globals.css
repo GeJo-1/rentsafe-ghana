@@ -215,3 +215,9 @@ html:has(dialog[open]) {
 * {
   scrollbar-color: var(--edge) transparent;
 }
+
+/* Printed reports show the record only, without menus. */
+@media print {
+  aside, header, nav, dialog { display: none !important; }
+  .rise { animation: none; }
+}

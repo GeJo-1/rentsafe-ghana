@@ -143,3 +143,14 @@ export function reportRepair(db: Database, personId: string, input: NewRepair, a
   const repair = { ...input, title: input.title.trim(), id: `m${db.maintenance.length + 1}`, status: "Submitted" as const, openedAt: at.slice(0, 10) };
   return { ...db, maintenance: [...db.maintenance, repair] };
 }
+
+/** A correction is a new entry. The disputed one stays in the history. */
+export function correctPayment(db: Database, personId: string, paymentId: string, amount: number, at = new Date().toISOString()): Database {
+  const old = db.payments.find((p) => p.id === paymentId);
+  if (!old || statusOf(db, paymentId) !== "Disputed") throw new Error("Only a disputed entry can be corrected.");
+  const side = sideOf(db, personId, old.tenancyId);
+  if (!side || side !== sideOf(db, old.recordedBy, old.tenancyId)) throw new Error("Only the side that recorded it can correct it.");
+  if (!Number.isInteger(amount) || amount <= 0) throw new Error("Enter an amount above zero.");
+  const next: Payment = { ...old, id: `p${db.payments.length + 1}`, amount, recordedBy: personId, recordedAt: at, corrects: old.id };
+  return { ...db, payments: [...db.payments, next] };
+}
