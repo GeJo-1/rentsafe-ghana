@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -9,6 +10,7 @@ import { sections } from "./sections";
 export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState("");
+  const onRights = usePathname() === "/rights";
 
   // Highlight the section that is in the middle of the screen.
   useEffect(() => {
@@ -31,7 +33,7 @@ export function SiteHeader() {
 
   // Close the mobile menu if the window grows to desktop size.
   useEffect(() => {
-    const desktop = matchMedia("(min-width: 64rem)");
+    const desktop = matchMedia("(min-width: 80rem)");
     const close = () => desktop.matches && menu.current?.close();
     desktop.addEventListener("change", close);
     return () => desktop.removeEventListener("change", close);
@@ -49,7 +51,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         {brand}
 
-        <nav aria-label="Main" className="hidden gap-6 lg:flex">
+        <nav aria-label="Main" className="hidden gap-5 whitespace-nowrap xl:flex">
           {sections.map(({ id, label }) => (
             <a
               key={id}
@@ -60,9 +62,16 @@ export function SiteHeader() {
               {label}
             </a>
           ))}
+          <Link
+            href="/rights"
+            aria-current={onRights ? "page" : undefined}
+            className="relative py-2 text-sm font-medium text-muted hover:text-ink aria-[current]:text-ink aria-[current]:after:absolute aria-[current]:after:inset-x-0 aria-[current]:after:bottom-0 aria-[current]:after:h-0.5 aria-[current]:after:bg-primary"
+          >
+            Rights
+          </Link>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
           <Link href="/coming-soon" className="text-sm font-semibold hover:text-primary">
             Log in
@@ -77,7 +86,7 @@ export function SiteHeader() {
           aria-label="Open menu"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className="slab rounded-lg p-2.5 lg:hidden"
+          className="slab rounded-lg p-2.5 xl:hidden"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
             <path d="M4 7h16M4 12h16M10 17h10" />
@@ -109,6 +118,9 @@ export function SiteHeader() {
               {label}
             </a>
           ))}
+          <Link href="/rights" onClick={() => menu.current?.close()} className="border-b border-line py-4 font-display text-2xl font-semibold">
+            Rights
+          </Link>
         </nav>
         <div className="flex flex-col items-start gap-4 px-5 pb-8">
           <ThemeToggle />
