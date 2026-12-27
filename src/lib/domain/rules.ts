@@ -1,4 +1,4 @@
-import type { Database, Payment, Response, Room, Tenancy } from "./types";
+import type { Database, DocCategory, Payment, Response, Room, Tenancy } from "./types";
 
 export const ADVANCE_LIMIT_MONTHS = 6;
 
@@ -250,4 +250,27 @@ export function respondToInspection(db: Database, personId: string, inspectionId
   if (kind === "disputed" && !note.trim()) throw new Error("Say what you disagree with.");
   const response = { by: personId, at, kind, note: note.trim() };
   return { ...db, inspections: db.inspections.map((i) => (i.id === inspectionId ? { ...i, responses: [...(i.responses ?? []), response] } : i)) };
+}
+
+export type LibraryItem = { id: string; tenancyId: string; title: string; category: DocCategory; at?: string; by?: string; data?: string; privateToSide?: boolean };
+
+/** Everything a person is allowed to see, gathered from the records it belongs to. */
+export function documentsFor(db: Database, personId: string): LibraryItem[] {
+  const mine = new Set(tenanciesFor(db, personId).map((t) => t.id));
+  const agreements: LibraryItem[] = db.tenancies.filter((t) => t.agreement).map((t) => ({ id: `a-${t.id}`, tenancyId: t.id, title: t.agreement!.name, category: "Agreement", data: t.agreement!.data }));
+  const receipts: LibraryItem[] = db.payments.filter((p) => p.evidence).map((p) => ({ id: `e-${p.id}`, tenancyId: p.tenancyId, title: p.evidence!.name, category: "Receipt", at: p.recordedAt, by: p.recordedBy }));
+  const photos: LibraryItem[] = db.inspections.flatMap((i) =>
+    (i.rooms ?? []).flatMap((room, r) => room.photos.map((data, n) => ({ id: `${i.id}-${r}-${n}`, tenancyId: i.tenancyId, title: `${room.name}, photo ${n + 1}`, category: "Photo" as const, at: i.date, by: i.createdBy, data }))),
+  );
+  const uploads: LibraryItem[] = (db.documents ?? []).map((d) => ({ ...d, category: d.category }));
+  return [...agreements, ...receipts, ...photos, ...uploads].filter(
+    (d) => mine.has(d.tenancyId) && (!d.privateToSide || sideOf(db, personId, d.tenancyId) === sideOf(db, d.by!, d.tenancyId)),
+  );
+}
+
+export function addDocument(db: Database, personId: string, input: Pick<LibraryItem, "tenancyId" | "title" | "category" | "data" | "privateToSide">, at = new Date().toISOString()): Database {
+  if (!sideOf(db, personId, input.tenancyId)) throw new Error("This is not your tenancy.");
+  if (!input.title.trim() || !input.data) throw new Error("Choose a file and give it a title.");
+  const documents = db.documents ?? [];
+  return { ...db, documents: [...documents, { ...input, title: input.title.trim(), data: input.data, id: `d${documents.length + 1}`, by: personId, at }] };
 }

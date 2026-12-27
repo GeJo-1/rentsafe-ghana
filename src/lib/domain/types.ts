@@ -70,7 +70,12 @@ export type Inspection = {
   responses?: { by: string; at: string; kind: "acknowledged" | "disputed"; note: string }[];
 };
 
+export type DocCategory = "Agreement" | "Receipt" | "Photo" | "Notice" | "Other";
+
+export type Doc = { id: string; tenancyId: string; title: string; category: DocCategory; data: string; by: string; at: string; privateToSide?: boolean };
+
 export type Database = {
+  documents?: Doc[];
   people: Person[];
   properties: Property[];
   units: Unit[];
