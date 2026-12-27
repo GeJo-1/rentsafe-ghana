@@ -189,3 +189,29 @@ html:has(dialog[open]) {
     animation: turn 0.35s ease-out;
   }
 }
+
+@layer components {
+  .field {
+    margin-top: 0.25rem;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--bg);
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.14);
+    padding: 0.65rem 0.85rem;
+    font-weight: 500;
+  }
+
+  .field:focus {
+    border-color: var(--primary);
+  }
+
+  textarea.field {
+    resize: none;
+  }
+}
+
+/* Scrollbars in the same colours as everything else. */
+* {
+  scrollbar-color: var(--edge) transparent;
+}

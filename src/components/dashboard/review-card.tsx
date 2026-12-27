@@ -42,7 +42,7 @@ export function ReviewCard({ db, me, payment, label }: { db: Database; me: strin
           }}
         >
           {step === "dispute" ? (
-            <input autoFocus aria-label="What looks wrong?" placeholder="What looks wrong?" maxLength={120} value={reason} onChange={(e) => setReason(e.target.value)} className="w-full rounded-lg border border-line bg-surface px-3 py-2.5" />
+            <input autoFocus aria-label="What looks wrong?" placeholder="What looks wrong?" maxLength={120} value={reason} onChange={(e) => setReason(e.target.value)} className="field" />
           ) : (
             <p className="text-sm">This is added to the shared history and cannot be removed. It is not a legal signature.</p>
           )}

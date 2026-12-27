@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { BlockPicker } from "@/components/ui/block-picker";
+import { MoneyInput } from "@/components/ui/money-input";
+import { Select } from "@/components/ui/select";
 import { save } from "@/lib/data/store";
 import { cedis, day } from "@/lib/domain/format";
 import { periodEnd, recordPayment, uncoveredFrom } from "@/lib/domain/rules";
 import type { Database, Payment, Tenancy } from "@/lib/domain/types";
 import { FileDrop } from "./file-drop";
-
-const field = "mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2.5";
 
 export function PaymentForm({ db, me, tenancy }: { db: Database; me: string; tenancy: Tenancy }) {
   const [months, setMonths] = useState(6);
@@ -49,30 +50,22 @@ export function PaymentForm({ db, me, tenancy }: { db: Database; me: string; ten
             }
           }}
         >
+          <BlockPicker label="Months covered" filled value={months} options={[1, 2, 3, 4, 5, 6]} onChange={(n) => { setMonths(n); setAmount(null); }} />
+          <MoneyInput label="Amount" value={value} step={tenancy.monthlyRent / 100} onChange={setAmount} />
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-semibold">
-              Months covered
-              <select value={months} onChange={(e) => { setMonths(Number(e.target.value)); setAmount(null); }} className={field}>
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <option key={n} value={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label className="text-sm font-semibold">
-              Amount (GH₵)
-              <input type="number" min="0.01" step="0.01" required value={value} onChange={(e) => setAmount(e.target.value)} className={field} />
-            </label>
-            <label className="text-sm font-semibold">
-              Method
-              <select value={method} onChange={(e) => setMethod(e.target.value as Payment["method"])} className={field}>
-                <option>Mobile Money</option>
-                <option>Bank transfer</option>
-                <option>Cash</option>
-              </select>
-            </label>
+            <Select
+              label="Method"
+              value={method}
+              onChange={setMethod}
+              options={[
+                { value: "Mobile Money", icon: "message", hint: "Add the transaction ID" },
+                { value: "Bank transfer", icon: "property", hint: "Add the bank reference" },
+                { value: "Cash", icon: "payment", hint: "Attach a signed receipt" },
+              ]}
+            />
             <label className="text-sm font-semibold">
               Reference (optional)
-              <input value={reference} onChange={(e) => setReference(e.target.value)} maxLength={40} className={field} />
+              <input value={reference} onChange={(e) => setReference(e.target.value)} maxLength={40} className="field" />
             </label>
           </div>
           <p className="text-sm text-muted">Covers {day(from)} to {day(to)}.</p>
