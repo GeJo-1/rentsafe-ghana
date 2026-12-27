@@ -189,3 +189,30 @@ export function createTenancy(db: Database, personId: string, input: NewTenancy)
     db: { ...db, people: [...db.people, { id: tenantId, name: tenantName.trim(), role: "tenant" }], tenancies: [...db.tenancies, { ...terms, id, tenantId }] },
   };
 }
+
+function landlordOf(db: Database, personId: string, tenancyId: string): Tenancy {
+  const tenancy = db.tenancies.find((t) => t.id === tenancyId);
+  if (!tenancy || sideOf(db, personId, tenancyId) !== "landlord") throw new Error("Only the landlord's side can do this.");
+  return tenancy;
+}
+
+const replaceTenancy = (db: Database, next: Tenancy): Database => ({ ...db, tenancies: db.tenancies.map((t) => (t.id === next.id ? next : t)) });
+
+/** Terms are locked once the tenant has accepted, so they cannot change behind the tenant's back. */
+export function setTerms(db: Database, personId: string, tenancyId: string, terms: Partial<Pick<Tenancy, "deposit" | "conditions" | "agreement">>): Database {
+  const tenancy = landlordOf(db, personId, tenancyId);
+  if (tenancy.invite === "Accepted") throw new Error("The tenant has accepted. These terms are locked.");
+  return replaceTenancy(db, { ...tenancy, ...terms });
+}
+
+/** Simulated: no message is sent. */
+export function advanceInvite(db: Database, personId: string, tenancyId: string): Database {
+  const tenancy = landlordOf(db, personId, tenancyId);
+  return replaceTenancy(db, { ...tenancy, invite: tenancy.invite ? "Accepted" : "Sent" });
+}
+
+export function updateProperty(db: Database, personId: string, propertyId: string, name: string, area: string): Database {
+  if (!manages(db, personId, propertyId)) throw new Error("This is not your property.");
+  if (!name.trim() || !area.trim()) throw new Error("Enter a name and a location.");
+  return { ...db, properties: db.properties.map((p) => (p.id === propertyId ? { ...p, name: name.trim(), area: area.trim() } : p)) };
+}

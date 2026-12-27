@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Panel } from "@/components/dashboard/panel";
 import { IconTile } from "@/components/icons";
 import { save, useDatabase } from "@/lib/data/store";
-import { addProperty, addUnit, isActive } from "@/lib/domain/rules";
+import { addProperty, addUnit, isActive, updateProperty } from "@/lib/domain/rules";
 
 const ME = "ama";
 const TODAY = "2026-12-26";
@@ -16,6 +16,7 @@ export default function Properties() {
   const [area, setArea] = useState("");
   const [units, setUnits] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState<string | null>(null);
 
   function attempt(action: () => void) {
     try {
@@ -35,8 +36,18 @@ export default function Properties() {
           <Panel key={property.id} title={property.name}>
             <div className="mb-4 flex items-center gap-3">
               <IconTile name="property" size={44} />
-              <p className="text-sm text-muted">{property.area}</p>
+              <p className="flex-1 text-sm text-muted">{property.area}</p>
+              <button type="button" aria-expanded={editing === property.id} onClick={() => setEditing(editing === property.id ? null : property.id)} className="slab rounded-lg px-3 py-1.5 text-sm font-semibold">
+                Edit
+              </button>
             </div>
+            {editing === property.id && (
+              <form className="rise mb-4 space-y-3" onSubmit={(e) => { e.preventDefault(); const data = new FormData(e.currentTarget); attempt(() => { save(updateProperty(db, ME, property.id, String(data.get("name")), String(data.get("area")))); setEditing(null); }); }}>
+                <label className="block text-sm font-semibold">Name<input name="name" defaultValue={property.name} className="field" /></label>
+                <label className="block text-sm font-semibold">Location<input name="area" defaultValue={property.area} className="field" /></label>
+                <button className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">Save changes</button>
+              </form>
+            )}
             <ul className="grid grid-cols-2 gap-3">
               {db.units.filter((u) => u.propertyId === property.id).map((unit) => {
                 const tenancy = db.tenancies.find((t) => t.unitId === unit.id && (isActive(t, TODAY) || t.start > TODAY));

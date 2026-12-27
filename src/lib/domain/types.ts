@@ -15,6 +15,10 @@ export type Tenancy = {
   end: string;
   monthlyRent: number;
   advanceMonths: number;
+  deposit?: number;
+  conditions?: string;
+  invite?: "Sent" | "Accepted";
+  agreement?: { name: string; data: string };
 };
 
 export type Payment = {

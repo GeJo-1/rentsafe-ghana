@@ -6,6 +6,7 @@ import { ReviewCard } from "@/components/dashboard/review-card";
 import { IconTile, type IconName } from "@/components/icons";
 import { BlockPicker } from "@/components/ui/block-picker";
 import { MoneyInput } from "@/components/ui/money-input";
+import { SetupPanel } from "./setup-panel";
 import { save, useDatabase } from "@/lib/data/store";
 import { cedis, day } from "@/lib/domain/format";
 import { canRespond, correctPayment, sideOf, statusOf, tenanciesFor } from "@/lib/domain/rules";
@@ -90,6 +91,8 @@ export function TenancyRecord({ me, tenancyId }: { me: string; tenancyId: string
           ))}
         </nav>
       )}
+
+      <SetupPanel key={tenancyId} db={db} me={me} tenancy={tenancy} landlord={side === "landlord"} />
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div className="w-full max-w-md">

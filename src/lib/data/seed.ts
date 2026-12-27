@@ -25,10 +25,10 @@ export const seed: Database = {
     { id: "k1", propertyId: "ahodwo", name: "Chamber and hall 1" },
   ],
   tenancies: [
-    { id: "ten-kofi", unitId: "b2", tenantId: "kofi", start: "2026-01-01", end: "2027-12-31", monthlyRent: 120000, advanceMonths: 6 },
-    { id: "ten-efua", unitId: "b3", tenantId: "efua", start: "2026-07-01", end: "2027-06-30", monthlyRent: 150000, advanceMonths: 6 },
-    { id: "ten-kwame", unitId: "t1", tenantId: "kwame", start: "2026-09-01", end: "2027-08-31", monthlyRent: 90000, advanceMonths: 6 },
-    { id: "ten-abena", unitId: "k1", tenantId: "abena", start: "2025-03-01", end: "2026-02-28", monthlyRent: 60000, advanceMonths: 6 },
+    { id: "ten-kofi", unitId: "b2", tenantId: "kofi", start: "2026-01-01", end: "2027-12-31", monthlyRent: 120000, advanceMonths: 6, invite: "Accepted" },
+    { id: "ten-efua", unitId: "b3", tenantId: "efua", start: "2026-07-01", end: "2027-06-30", monthlyRent: 150000, advanceMonths: 6, invite: "Accepted" },
+    { id: "ten-kwame", unitId: "t1", tenantId: "kwame", start: "2026-09-01", end: "2027-08-31", monthlyRent: 90000, advanceMonths: 6, invite: "Accepted" },
+    { id: "ten-abena", unitId: "k1", tenantId: "abena", start: "2025-03-01", end: "2026-02-28", monthlyRent: 60000, advanceMonths: 6, invite: "Accepted" },
   ],
   payments: [
     { id: "p1", tenancyId: "ten-kofi", amount: 720000, method: "Bank transfer", from: "2026-01-01", to: "2026-06-30", recordedBy: "kofi", recordedAt: "2025-12-15T10:00:00Z" },
