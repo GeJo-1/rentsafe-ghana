@@ -2,34 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { sections } from "./sections";
+import { audiences } from "./audience-data";
 
 export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
-  const [active, setActive] = useState("");
-  const onRights = usePathname() === "/rights";
-
-  // Highlight the section that is in the middle of the screen.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id;
-          if (entry.isIntersecting) setActive(id);
-          else setActive((current) => (current === id ? "" : current));
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
-  }, []);
+  const path = usePathname();
+  const links = [...audiences.map((x) => [x.short, x.href]), ["About", "/about"]];
 
   // Close the mobile menu if the window grows to desktop size.
   useEffect(() => {
@@ -52,29 +33,17 @@ export function SiteHeader() {
         {brand}
 
         <nav aria-label="Main" className="hidden gap-5 whitespace-nowrap xl:flex">
-          {sections.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`/#${id}`}
-              aria-current={active === id ? "location" : undefined}
-              className="relative py-2 text-sm font-medium text-muted transition after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
-            >
+          {links.map(([label, href]) => (
+            <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="border-b-2 border-transparent py-2 text-sm font-medium text-muted hover:text-ink aria-[current]:border-primary aria-[current]:text-ink">
               {label}
-            </a>
+            </Link>
           ))}
-          <Link
-            href="/rights"
-            aria-current={onRights ? "page" : undefined}
-            className="relative py-2 text-sm font-medium text-muted hover:text-ink aria-[current]:text-ink aria-[current]:after:absolute aria-[current]:after:inset-x-0 aria-[current]:after:bottom-0 aria-[current]:after:h-0.5 aria-[current]:after:bg-primary"
-          >
-            Rights
-          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
           <Link href="/coming-soon" className="text-sm font-semibold hover:text-primary">
-            Log in
+            Sign In
           </Link>
           <Link href="/coming-soon" className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">
             Get Started
@@ -108,19 +77,11 @@ export function SiteHeader() {
           </button>
         </div>
         <nav aria-label="Mobile" className="flex flex-col px-5 py-4">
-          {sections.map(({ id, label }) => (
-            <a
-              key={id}
-              href={`/#${id}`}
-              onClick={() => menu.current?.close()}
-              className="border-b border-line py-4 font-display text-2xl font-semibold"
-            >
+          {[["Home", "/"], ...links, ["Rights", "/rights"]].map(([label, href]) => (
+            <Link key={href} href={href} onClick={() => menu.current?.close()} className="border-b border-line py-3 font-display text-xl font-semibold">
               {label}
-            </a>
+            </Link>
           ))}
-          <Link href="/rights" onClick={() => menu.current?.close()} className="border-b border-line py-4 font-display text-2xl font-semibold">
-            Rights
-          </Link>
         </nav>
         <div className="flex flex-col items-start gap-4 px-5 pb-8">
           <ThemeToggle />
@@ -128,7 +89,7 @@ export function SiteHeader() {
             Get Started
           </Link>
           <Link href="/coming-soon" className="w-full rounded-lg border border-line py-3 text-center font-semibold">
-            Log in
+            Sign In
           </Link>
         </div>
       </dialog>

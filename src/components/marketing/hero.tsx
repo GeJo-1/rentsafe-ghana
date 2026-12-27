@@ -9,15 +9,18 @@ export function Hero() {
           A better rental experience starts with a shared record.
         </h1>
         <p className="mt-6 max-w-lg text-lg text-muted">
-          Keep agreements, rent payments and property condition in one place that landlord and tenant can both see and respond to.
+          One place for Ghana’s renters, landlords and property managers to keep tenancy records, with student accommodation on the way.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Link href="/coming-soon" className="btn-3d rounded-xl px-6 py-3.5 font-semibold">
             Get Started
           </Link>
-          <a href="#how-it-works" className="slab rounded-xl px-6 py-3.5 font-semibold">
-            Explore How It Works
+          <a href="#choose" className="slab rounded-xl px-6 py-3.5 font-semibold">
+            Explore RentSafe
           </a>
+          <Link href="/students" className="slab rounded-xl px-6 py-3.5 font-semibold">
+            Student accommodation
+          </Link>
         </div>
       </div>
       <RecordDemo />

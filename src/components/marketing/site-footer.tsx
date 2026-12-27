@@ -3,8 +3,8 @@ import { IconTile } from "@/components/icons";
 
 const groups: [string, [string, string][]][] = [
   ["Product", [["Features", "/#features"], ["How it works", "/#how-it-works"], ["Security", "/#security"], ["FAQs", "/#faq"], ["Rights and responsibilities", "/rights"]]],
-  ["Who it is for", [["For Landlords", "/#landlords"], ["For Tenants", "/#tenants"], ["For Property Managers", "/#managers"], ["For Students (planned)", "/#students"]]],
-  ["Company", [["About", "/coming-soon"], ["Contact", "/coming-soon"], ["Privacy Policy", "/coming-soon"], ["Terms of Service", "/coming-soon"]]],
+  ["Who it is for", [["Student Accommodation", "/students"], ["For Tenants", "/tenants"], ["For Landlords", "/landlords"], ["For Property Managers", "/property-managers"], ["Rental Support", "/rental-support"]]],
+  ["Company", [["About", "/about"], ["Contact", "/coming-soon"], ["Privacy Policy", "/coming-soon"], ["Terms of Service", "/coming-soon"]]],
 ];
 
 export function SiteFooter() {
