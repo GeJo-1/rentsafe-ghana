@@ -11,13 +11,13 @@ export const nav: Record<Role, NavItem[]> = {
   landlord: [
     item("Dashboard", "dashboard", "/landlord/dashboard"), item("Properties", "property", "/landlord/properties"), item("Units", "unit"), item("Tenants", "tenant"),
     item("Tenancies", "agreement", "/landlord/tenancies/ten-kofi"), item("Payments", "payment"), item("Maintenance", "maintenance"), item("Inspections", "inspection", "/landlord/inspections"),
-    item("Documents", "documents", "/landlord/documents"), item("Issues", "disputed", "/landlord/issues"), item("Activity", "timeline"), item("Reports", "report"),
+    item("Documents", "documents", "/landlord/documents"), item("Issues", "disputed", "/landlord/issues"), item("Complaint pack", "report", "/landlord/complaint"), item("Activity", "timeline"), item("Reports", "report"),
     item("Messages", "message"), item("Notifications", "notification"), item("Team", "manager"), item("Settings", "settings"),
   ],
   tenant: [
     item("Dashboard", "dashboard", "/tenant/dashboard"), item("Property", "property"), item("Tenancy", "agreement", "/tenant/tenancy"), item("Payments", "payment"),
     item("Maintenance", "maintenance"), item("Inspections", "inspection", "/tenant/inspections"), item("Documents", "documents", "/tenant/documents"), item("Records", "shared"),
-    item("Acknowledgements", "acknowledged"), item("Issues", "disputed", "/tenant/issues"), item("Messages", "message"), item("Notifications", "notification"),
+    item("Acknowledgements", "acknowledged"), item("Issues", "disputed", "/tenant/issues"), item("Complaint pack", "report", "/tenant/complaint"), item("Messages", "message"), item("Notifications", "notification"),
     item("Settings", "settings"),
   ],
   manager: [
