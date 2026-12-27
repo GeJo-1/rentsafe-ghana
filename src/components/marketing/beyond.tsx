@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IconTile, type IconName } from "@/components/icons";
 
-type Card = { icon: IconName; status: string; live?: boolean; title: string; text: string; points: string[]; note: string; link?: [string, string] };
+type Card = { id?: string; icon: IconName; status: string; live?: boolean; title: string; text: string; points: string[]; note: string; link?: [string, string] };
 
 const cards: Card[] = [
   {
@@ -15,6 +15,7 @@ const cards: Card[] = [
     link: ["Try it in the demo", "/tenant/issues"],
   },
   {
+    id: "students",
     icon: "property",
     status: "Planned",
     title: "Student hostels",
@@ -30,7 +31,7 @@ export function Beyond() {
       <h2 className="font-display text-3xl font-bold sm:text-4xl">Beyond the tenancy record</h2>
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         {cards.map((card) => (
-          <article key={card.title} className="group slab flex flex-col rounded-3xl rounded-tr-none p-7 transition duration-300 hover:-translate-y-2">
+          <article key={card.title} id={card.id} className="group slab scroll-mt-20 flex flex-col rounded-3xl rounded-tr-none p-7 transition duration-300 hover:-translate-y-2">
             <div className="flex items-start justify-between gap-4">
               <IconTile name={card.icon} size={64} />
               <span className={`rounded-full px-3 py-1 text-xs font-bold ${card.live ? "btn-3d" : "well text-warn"}`}>{card.status}</span>
