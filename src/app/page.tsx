@@ -1,4 +1,5 @@
 import { Audiences } from "@/components/marketing/audiences";
+import { Beyond } from "@/components/marketing/beyond";
 import { Closing } from "@/components/marketing/closing";
 import { Features } from "@/components/marketing/features";
 import { Hero } from "@/components/marketing/hero";
@@ -17,6 +18,7 @@ export default function Home() {
         <Features />
         <HowItWorks />
         <Audiences />
+        <Beyond />
         <Closing />
       </main>
       <SiteFooter />
