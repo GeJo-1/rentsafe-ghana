@@ -58,7 +58,17 @@ export type Maintenance = {
   updates?: { by: string; at: string; status: string; note: string }[];
 };
 
-export type Inspection = { id: string; tenancyId: string; type: "Move-in" | "Periodic" | "Move-out"; date: string };
+export type Room = { name: string; condition: "Good" | "Fair" | "Damaged"; note: string; photos: string[] };
+
+export type Inspection = {
+  id: string;
+  tenancyId: string;
+  type: "Move-in" | "Periodic" | "Move-out";
+  date: string;
+  rooms?: Room[];
+  createdBy?: string;
+  responses?: { by: string; at: string; kind: "acknowledged" | "disputed"; note: string }[];
+};
 
 export type Database = {
   people: Person[];

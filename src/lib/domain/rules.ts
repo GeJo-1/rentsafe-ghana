@@ -1,4 +1,4 @@
-import type { Database, Payment, Response, Tenancy } from "./types";
+import type { Database, Payment, Response, Room, Tenancy } from "./types";
 
 export const ADVANCE_LIMIT_MONTHS = 6;
 
@@ -227,4 +227,27 @@ export function advanceRepair(db: Database, personId: string, repairId: string, 
   if (!status) throw new Error("This repair is already closed.");
   const updates = [...(repair.updates ?? []), { by: personId, at, status, note: note.trim() }];
   return { ...db, maintenance: db.maintenance.map((m) => (m.id === repairId ? { ...m, status, updates } : m)) };
+}
+
+export type NewInspection = { tenancyId: string; type: "Move-in" | "Periodic" | "Move-out"; date: string; rooms: Room[] };
+
+export function createInspection(db: Database, personId: string, input: NewInspection): Database {
+  if (!sideOf(db, personId, input.tenancyId)) throw new Error("This is not your tenancy.");
+  if (input.rooms.length === 0 || input.rooms.some((r) => !r.name.trim())) throw new Error("Add at least one named room.");
+  if (input.rooms.some((r) => r.condition === "Damaged" && !r.note.trim())) throw new Error("Describe the damage in each damaged room.");
+  return { ...db, inspections: [...db.inspections, { ...input, id: `i${db.inspections.length + 1}`, createdBy: personId, responses: [] }] };
+}
+
+export function canRespondToInspection(db: Database, personId: string, inspectionId: string): boolean {
+  const report = db.inspections.find((i) => i.id === inspectionId);
+  if (!report?.createdBy) return false;
+  const mine = sideOf(db, personId, report.tenancyId);
+  return mine !== null && mine !== sideOf(db, report.createdBy, report.tenancyId) && report.responses?.at(-1)?.kind !== "acknowledged";
+}
+
+export function respondToInspection(db: Database, personId: string, inspectionId: string, kind: "acknowledged" | "disputed", note = "", at = new Date().toISOString()): Database {
+  if (!canRespondToInspection(db, personId, inspectionId)) throw new Error("You cannot respond to this report.");
+  if (kind === "disputed" && !note.trim()) throw new Error("Say what you disagree with.");
+  const response = { by: personId, at, kind, note: note.trim() };
+  return { ...db, inspections: db.inspections.map((i) => (i.id === inspectionId ? { ...i, responses: [...(i.responses ?? []), response] } : i)) };
 }
