@@ -53,7 +53,7 @@ export function SiteHeader() {
           {sections.map(({ id, label }) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`/#${id}`}
               aria-current={active === id ? "location" : undefined}
               className="relative py-2 text-sm font-medium text-muted transition after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-ink hover:after:scale-x-100 aria-[current]:text-ink aria-[current]:after:scale-x-100"
             >
@@ -102,7 +102,7 @@ export function SiteHeader() {
           {sections.map(({ id, label }) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`/#${id}`}
               onClick={() => menu.current?.close()}
               className="border-b border-line py-4 font-display text-2xl font-semibold"
             >
