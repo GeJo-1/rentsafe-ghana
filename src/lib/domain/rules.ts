@@ -154,3 +154,38 @@ export function correctPayment(db: Database, personId: string, paymentId: string
   const next: Payment = { ...old, id: `p${db.payments.length + 1}`, amount, recordedBy: personId, recordedAt: at, corrects: old.id };
   return { ...db, payments: [...db.payments, next] };
 }
+
+export function addProperty(db: Database, ownerId: string, name: string, area: string): Database {
+  if (!name.trim() || !area.trim()) throw new Error("Enter a name and a location.");
+  return { ...db, properties: [...db.properties, { id: `prop${db.properties.length + 1}`, name: name.trim(), area: area.trim(), ownerId }] };
+}
+
+function manages(db: Database, personId: string, propertyId?: string) {
+  return db.properties.some((p) => p.id === propertyId && (p.ownerId === personId || p.managerId === personId));
+}
+
+export function addUnit(db: Database, personId: string, propertyId: string, name: string): Database {
+  if (!manages(db, personId, propertyId)) throw new Error("This is not your property.");
+  const clean = name.trim();
+  if (!clean) throw new Error("Name the unit.");
+  if (db.units.some((u) => u.propertyId === propertyId && u.name.toLowerCase() === clean.toLowerCase())) throw new Error("That unit already exists.");
+  return { ...db, units: [...db.units, { id: `u${db.units.length + 1}`, propertyId, name: clean }] };
+}
+
+export type NewTenancy = { unitId: string; tenantName: string; start: string; end: string; monthlyRent: number; advanceMonths: number };
+
+export function createTenancy(db: Database, personId: string, input: NewTenancy): { db: Database; id: string } {
+  const unit = db.units.find((u) => u.id === input.unitId);
+  if (!unit || !manages(db, personId, unit.propertyId)) throw new Error("Choose one of your units.");
+  if (!input.tenantName.trim()) throw new Error("Enter the tenant's name.");
+  if (!input.start || !input.end || input.end <= input.start) throw new Error("The end date must be after the start date.");
+  if (!Number.isInteger(input.monthlyRent) || input.monthlyRent <= 0) throw new Error("Enter the monthly rent.");
+  if (db.tenancies.some((t) => t.unitId === unit.id && t.start <= input.end && input.start <= t.end)) throw new Error("This unit is already let for some of those dates.");
+  const tenantId = `person${db.people.length + 1}`;
+  const id = `ten${db.tenancies.length + 1}`;
+  const { tenantName, ...terms } = input;
+  return {
+    id,
+    db: { ...db, people: [...db.people, { id: tenantId, name: tenantName.trim(), role: "tenant" }], tenancies: [...db.tenancies, { ...terms, id, tenantId }] },
+  };
+}

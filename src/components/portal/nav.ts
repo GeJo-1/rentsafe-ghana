@@ -9,7 +9,7 @@ const item = (label: string, icon: IconName, href?: string): NavItem => ({ label
 
 export const nav: Record<Role, NavItem[]> = {
   landlord: [
-    item("Dashboard", "dashboard", "/landlord/dashboard"), item("Properties", "property"), item("Units", "unit"), item("Tenants", "tenant"),
+    item("Dashboard", "dashboard", "/landlord/dashboard"), item("Properties", "property", "/landlord/properties"), item("Units", "unit"), item("Tenants", "tenant"),
     item("Tenancies", "agreement", "/landlord/tenancies/ten-kofi"), item("Payments", "payment"), item("Maintenance", "maintenance"), item("Inspections", "inspection"),
     item("Documents", "documents"), item("Issues", "disputed"), item("Activity", "timeline"), item("Reports", "report"),
     item("Messages", "message"), item("Notifications", "notification"), item("Team", "manager"), item("Settings", "settings"),
