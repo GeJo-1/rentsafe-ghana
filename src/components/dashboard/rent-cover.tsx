@@ -37,8 +37,8 @@ export function RentCover({ db, rows }: { db: Database; rows: { tenancy: Tenancy
                 const status = payment ? statusOf(db, payment.id) : "None";
                 const title = `${day(date).slice(2)}: ${status === "None" ? "No record" : status}`;
                 return (
-                  <li key={date} tabIndex={0} aria-label={title} className={`group/block relative h-7 rounded transition hover:-translate-y-1 ${looks[status]}`}>
-                    <span aria-hidden className="slab pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 hidden -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-ink group-hover/block:block group-focus/block:block">
+                  <li key={date} aria-label={title} className={`group/block relative h-7 rounded transition hover:-translate-y-1 ${looks[status]}`}>
+                    <span aria-hidden className="slab pointer-events-none absolute bottom-full left-1/2 z-10 mb-3 hidden -translate-x-1/2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-ink group-hover/block:block">
                       {title}
                     </span>
                   </li>

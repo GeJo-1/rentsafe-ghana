@@ -37,7 +37,7 @@ export function Notifications({ me }: { me: string }) {
               <p className={`text-sm ${n.at > seen ? "font-bold" : ""}`}>{n.text}</p>
               <p className="text-xs text-muted">{day(n.at)}, {tenancyLabel(db, n.tenancyId)}</p>
             </div>
-            {n.at > seen && <span aria-label="Unread" className="size-3 rounded-full bg-primary shadow-[0_3px_0_var(--edge-primary)]" />}
+            {n.at > seen && <span role="img" aria-label="Unread" className="size-3 rounded-full bg-primary shadow-[0_3px_0_var(--edge-primary)]" />}
           </li>
         ))}
         {notices.length === 0 && <li className="text-muted">Nothing new.</li>}

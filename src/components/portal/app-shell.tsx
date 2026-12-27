@@ -37,7 +37,7 @@ function subscribe(update: () => void) {
 }
 
 function Item({ item, path, compact, onPick }: { item: NavItem; path: string; compact?: boolean; onPick?: () => void }) {
-  const active = item.href === path;
+  const active = item.href === path || (item.label === "Tenancies" && path.startsWith("/landlord/tenancies"));
   const inner = (
     <>
       {active ? <IconTile name={item.icon} size={32} /> : <span className="flex size-8 shrink-0 items-center justify-center"><Icon name={item.icon} size={22} /></span>}

@@ -27,9 +27,12 @@ export function ComplaintPack({ me, role }: { me: string; role: "tenant" | "land
 
   if (!issue)
     return (
-      <p className="slab rounded-2xl p-6">
-        A complaint pack is built from a recorded issue. <Link href={`/${role}/issues`} className="font-semibold text-primary underline">Record one first.</Link>
-      </p>
+      <div className="mx-auto max-w-3xl">
+        <h1 className="mb-6 font-display text-3xl font-bold">Complaint pack</h1>
+        <p className="slab rounded-2xl p-6">
+          A complaint pack is built from a recorded issue. <Link href={`/${role}/issues`} className="font-semibold text-primary underline">Record one first.</Link>
+        </p>
+      </div>
     );
 
   const tenancy = db.tenancies.find((t) => t.id === issue.tenancyId)!;
