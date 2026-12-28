@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Gallery } from "@/components/media/gallery";
 import { RequestForm } from "./requests";
 import { Building } from "./shared";
 import { useHostels } from "./store";
@@ -29,6 +30,8 @@ export function LiveDetails({ id }: { id: string }) {
           </div>
         ))}
       </dl>
+      <Gallery owner={`hostel:${h.id}`} title="Building and facilities" />
+      {(h.rooms?.map((r) => r.type) ?? [h.room]).map((type) => <Gallery key={type} owner={`hostel:${h.id}:${type}`} title={`${type} room`} />)}
       <h2 className="mt-6 font-display text-xl font-semibold">Facilities</h2>
       <ul className="mt-3 flex flex-wrap gap-3">
         {h.facilities.map((f) => <li key={f} className="slab rounded-lg px-3 py-2 text-sm font-semibold">{f}</li>)}

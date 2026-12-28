@@ -1,0 +1,4 @@
+# Addendum 7: payments (prototype is simulated only)
+
+No real money or credentials. Student fees and deposits; tenant rent and charges; MTN MoMo, Telecel Cash, AT Money, Visa, Mastercard, bank (demo options). Statuses: not started, awaiting, processing, pending confirmation, successful, failed, cancelled, refund requested, approved, processing, refunded, disputed. Sample receipts marked DEMO. Failed or pending never updates a ledger; no duplicates; corrections are new events. Keep provider-confirmed, manual, evidence-supported, acknowledged and disputed distinct. Views for operator, landlord and manager within permissions; reconciliation, exports, reminders, refunds. Landing section "Payments and Rental Records, Connected", live payments shown as upcoming.
+Production needs an authorised provider, Ghana legal advice, server verification, signed webhooks, no custody, wallets or escrow without the required structure.

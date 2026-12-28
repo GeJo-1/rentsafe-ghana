@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { IconTile } from "@/components/icons";
 import { checkListing, nextSteps, type Step } from "@/lib/domain/requests";
@@ -50,6 +51,7 @@ export function OperatorDashboard() {
         </ul>
       </section>
 
+      <Link href="/operator/media" className="btn-3d mt-6 inline-block rounded-lg px-5 py-3 text-sm font-semibold">Manage photos and video</Link>
       <h2 className="mt-8 font-display text-2xl font-bold">Listings</h2>
       <ul className="mt-4 grid gap-6 sm:grid-cols-2">
         {list.map((h) => (

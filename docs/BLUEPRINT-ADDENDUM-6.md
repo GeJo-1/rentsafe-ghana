@@ -1,0 +1,6 @@
+# Addendum 6: one media system, and the fuller student portal
+
+**Media (one system for all):** hostels, room types, properties, units, inspections, maintenance, issues. JPG, PNG, WEBP, MP4, MOV; several files, drag and drop, captions, categories, order, cover, replace, preview, publish; full-screen viewer, video, thumbnails, lazy loading. Record uploader and date; operator confirms accuracy; students report misleading or stale photos; periodic reconfirmation; assessment photos kept distinct. Purpose (presentation or evidence) is fixed at upload. Evidence is never public, silently replaced or deleted. Unit media never stands for another unit. Production: originals kept securely, optimised copies served, malware scanning, permissions, audit, retention.
+
+**Student portal:** dashboard, find (full filters, list/map), details, compare (4), saved, messages, reservations (Draft, Submitted, Awaiting operator, Accepted, Declined, Awaiting student, Confirmed, Cancelled, Expired), reviews, reports with reference numbers, profile and preferences, notifications, settings, help. Browse without an account. Label straight-line distance; never invent coordinates.
+Order: discovery and galleries; compare, map, saved, reviews; messages, reservations, notifications; reports, profile, help, settings.
