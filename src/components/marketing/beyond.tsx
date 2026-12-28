@@ -17,11 +17,12 @@ const cards: Card[] = [
   {
     id: "students",
     icon: "property",
-    status: "Planned",
+    status: "Sample preview",
     title: "Student hostels",
     text: "Helping tertiary students find and compare accommodation near campus.",
     points: ["Search by institution and budget", "Compare rooms, facilities and charges", "See exactly which checks a listing has passed"],
-    note: "Not available yet. There are no hostel listings on RentSafe today.",
+    note: "A preview with invented hostels. There are no real listings yet.",
+    link: ["Try the sample search", "/hostels"],
   },
 ];
 

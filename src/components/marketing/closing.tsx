@@ -16,7 +16,7 @@ const faqs = [
   ["Is an acknowledgement a signature?", "No. It records that someone has seen an entry. It does not mean they agree with every fact in it."],
   ["Does RentSafe verify Mobile Money or bank payments?", "No. Payment entries and receipts are submitted by users."],
   ["Can I attach photos, videos and documents?", "In the demo you can try receipts, inspection photos and PDF or image documents, stored only in your browser. Video and Office files are planned."],
-  ["Can I find a student hostel on RentSafe?", "Not yet. Student hostel discovery is planned and there are no listings today."],
+  ["Can I find a student hostel on RentSafe?", "Not a real one yet. You can try the search with invented sample hostels."],
   ["Is RentSafe part of Rent Control?", "No. RentSafe is not a government platform and is not endorsed by the Rent Control Department."],
   ["Will my information be private?", "Do not enter real personal information into this prototype. Accounts and secure storage are not built yet."],
   ["How much does it cost?", "The prototype is free. Pricing has not been decided."],

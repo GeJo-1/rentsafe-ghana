@@ -5,7 +5,7 @@ export type Audience = { href: string; short: string; name: string; icon: IconNa
 export const audiences: Audience[] = [
   { href: "/students", short: "Students", name: "Student accommodation", icon: "unit", summary: "Coming soon: find and compare hostels near your campus.",
     points: ["Search by university and budget", "Compare prices, rooms and facilities", "Check what has been assessed", "Send enquiries and reservation requests"],
-    action: ["Read the rental guidance", "/rights"], note: "Planned. There are no hostel listings on RentSafe yet." },
+    action: ["Try the sample search", "/hostels"], note: "Preview only. The hostels are invented and there are no real listings yet." },
   { href: "/tenants", short: "Tenants", name: "For tenants", icon: "tenant", summary: "Keep your agreement, payments and proof together.",
     points: ["See your tenancy terms", "Submit payments with evidence", "Report repairs and follow them", "Raise issues and prepare a complaint pack"],
     action: ["Try the tenant demo", "/tenant/dashboard"] },
