@@ -16,6 +16,10 @@ export function AudiencePage({ href }: { href: string }) {
           <p className="max-w-xl text-lg text-muted">{page.summary}</p>
           {page.note && <p className="well rounded-xl border-2 border-warn px-4 py-3 text-sm font-semibold text-warn">{page.note}</p>}
           <Link href={page.action[1]} className="btn-3d rounded-xl px-6 py-3.5 font-semibold">{page.action[0]}</Link>
+          <div className="flex flex-wrap gap-5 text-sm font-semibold text-primary">
+            <Link href="/register" className="underline">Create an account</Link>
+            <Link href="/rights" className="underline">Rights and responsibilities</Link>
+          </div>
         </div>
         <ol className="mt-14 grid gap-6 sm:grid-cols-2">
           {page.points.map((point, i) => (

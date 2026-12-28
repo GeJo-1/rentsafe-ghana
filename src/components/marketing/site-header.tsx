@@ -6,11 +6,14 @@ import { useEffect, useRef } from "react";
 import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { audiences } from "./audience-data";
+import { NavMenu } from "./nav-menu";
 
 export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
   const path = usePathname();
-  const links = [...audiences.map((x) => [x.short, x.href]), ["About", "/about"]];
+  const people = audiences.slice(0, 5).map((x) => [x.short, x.href]);
+  const others = [["Support", "/rental-support"], ["Rights", "/rights"], ["About", "/about"], ["Partnerships", "/partnerships"]];
+  const links = [...people, ...others];
 
   // Close the mobile menu if the window grows to desktop size.
   useEffect(() => {
@@ -33,7 +36,8 @@ export function SiteHeader() {
         {brand}
 
         <nav aria-label="Main" className="hidden gap-5 whitespace-nowrap xl:flex">
-          {links.map(([label, href]) => (
+          <NavMenu label="Who it’s for" links={people} />
+          {others.map(([label, href]) => (
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className="border-b-2 border-transparent py-2 text-sm font-medium text-muted hover:text-ink aria-[current]:border-primary aria-[current]:text-ink">
               {label}
             </Link>
@@ -77,7 +81,7 @@ export function SiteHeader() {
           </button>
         </div>
         <nav aria-label="Mobile" className="flex flex-col px-5 py-4">
-          {[["Home", "/"], ...links, ["Rights", "/rights"]].map(([label, href]) => (
+          {[["Home", "/"], ...links].map(([label, href]) => (
             <Link key={href} href={href} onClick={() => menu.current?.close()} className="border-b border-line py-3 font-display text-xl font-semibold">
               {label}
             </Link>

@@ -1,6 +1,7 @@
 import { Audiences } from "@/components/marketing/audiences";
 import { Beyond } from "@/components/marketing/beyond";
 import { Choose } from "@/components/marketing/choose";
+import { Assessment, ForOperators } from "@/components/marketing/operators";
 import { Closing } from "@/components/marketing/closing";
 import { Features } from "@/components/marketing/features";
 import { Hero } from "@/components/marketing/hero";
@@ -21,6 +22,8 @@ export default function Home() {
         <HowItWorks />
         <Audiences />
         <Beyond />
+        <ForOperators />
+        <Assessment />
         <Closing />
       </main>
       <SiteFooter />
