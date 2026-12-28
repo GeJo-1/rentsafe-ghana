@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { HostelFrame } from "@/components/hostels/frame";
+import { RequestForm } from "@/components/hostels/requests";
 import { Building } from "@/components/hostels/shared";
 import { hostels } from "@/lib/data/hostels";
 
@@ -31,6 +32,7 @@ async function Details({ params }: { params: Promise<{ id: string }> }) {
       <ul className="mt-3 flex flex-wrap gap-3">
         {h.facilities.map((f) => <li key={f} className="slab rounded-lg px-3 py-2 text-sm font-semibold">{f}</li>)}
       </ul>
+      <RequestForm hostel={h} />
       <Link href="/hostels" className="btn-3d mt-8 inline-block rounded-lg px-5 py-3 text-sm font-semibold">Back to search</Link>
     </article>
   );
