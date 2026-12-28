@@ -1,4 +1,4 @@
-export type Request = { id: string; hostelId: string; kind: "Enquiry" | "Reservation"; status: "Sent" | "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn"; message: string; at: string; reply?: string };
+export type Request = { id: string; hostelId: string; kind: "Enquiry" | "Reservation"; status: "Sent" | "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn"; message: string; at: string; reply?: string; room?: string };
 
 export type Step = "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn";
 
@@ -26,4 +26,20 @@ export function checkListing({ price, spaces }: Listing): Listing {
   if (!Number.isInteger(price) || price <= 0) throw new Error("Enter a price in whole cedis, above zero.");
   if (!Number.isInteger(spaces) || spaces < 0) throw new Error("Spaces must be zero or more.");
   return { price, spaces };
+}
+
+export type RoomType = { type: "Single" | "2 in a room" | "4 in a room"; price: number; spaces: number };
+
+/** The headline price, spaces and room shown in search, worked out from the rooms. */
+export function summarise(rooms: RoomType[]) {
+  const open = rooms.filter((r) => r.spaces > 0);
+  const cheapest = [...(open.length ? open : rooms)].sort((a, b) => a.price - b.price)[0];
+  return { price: cheapest.price, room: cheapest.type, spaces: rooms.reduce((sum, r) => sum + r.spaces, 0) };
+}
+
+export function checkNewListing(input: { name: string; area: string; km: number; rooms: RoomType[] }) {
+  if (!input.name.trim() || !input.area.trim()) throw new Error("Enter the hostel name and area.");
+  if (!Number.isFinite(input.km) || input.km < 0) throw new Error("Enter the distance to campus in km.");
+  if (!input.rooms.length) throw new Error("Give at least one room type a price.");
+  input.rooms.forEach(checkListing);
 }

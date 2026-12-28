@@ -21,3 +21,10 @@ test("listing changes are validated", async () => {
   assert.throws(() => checkListing({ price: 0, spaces: 1 }));
   assert.throws(() => checkListing({ price: 100, spaces: -1 }));
 });
+
+test("search figures come from the rooms", async () => {
+  const { summarise, checkNewListing } = await import("../src/lib/domain/requests.ts");
+  const rooms = [{ type: "Single", price: 9000, spaces: 1 }, { type: "4 in a room", price: 4000, spaces: 0 }, { type: "2 in a room", price: 6000, spaces: 3 }];
+  assert.deepEqual(summarise(rooms), { price: 6000, room: "2 in a room", spaces: 4 });
+  assert.throws(() => checkNewListing({ name: "A", area: "B", km: 1, rooms: [] }));
+});

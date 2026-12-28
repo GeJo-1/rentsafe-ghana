@@ -1,9 +1,6 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { HostelFrame } from "@/components/hostels/frame";
 import { LiveDetails } from "@/components/hostels/facts";
-import { Building } from "@/components/hostels/shared";
+import { HostelFrame } from "@/components/hostels/frame";
 import { hostels } from "@/lib/data/hostels";
 
 export function generateStaticParams() {
@@ -12,17 +9,7 @@ export function generateStaticParams() {
 
 async function Details({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const h = hostels.find((x) => x.id === id);
-  if (!h) notFound();
-  return (
-    <article className="slab mt-6 rounded-3xl p-6">
-      <Building floors={2 + (h.name.length % 3)} />
-      <h1 className="mt-6 font-display text-4xl font-bold">{h.name}</h1>
-      <p className="text-muted">{h.area}</p>
-      <LiveDetails id={h.id} />
-      <Link href="/hostels" className="btn-3d mt-8 inline-block rounded-lg px-5 py-3 text-sm font-semibold">Back to search</Link>
-    </article>
-  );
+  return <LiveDetails id={id} />;
 }
 
 export default function HostelPage({ params }: { params: Promise<{ id: string }> }) {

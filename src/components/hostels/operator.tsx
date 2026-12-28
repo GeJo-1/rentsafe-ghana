@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IconTile } from "@/components/icons";
 import { checkListing, nextSteps, type Step } from "@/lib/domain/requests";
+import { NewListing, RoomEditor } from "./new-listing";
 import { listingStore, requestStore, useHostels } from "./store";
 
 const words: Partial<Record<Step, string>> = { Replied: "Send reply", Accepted: "Accept", Declined: "Decline" };
@@ -57,6 +58,7 @@ export function OperatorDashboard() {
               <IconTile name="property" size={40} />
               <p className="font-display text-lg font-bold">{h.name}</p>
             </div>
+            {h.rooms ? <RoomEditor hostel={h} onDone={setMessage} /> : (
             <form
               className="mt-3 flex items-end gap-3"
               onSubmit={(e) => {
@@ -76,9 +78,11 @@ export function OperatorDashboard() {
               <label className="w-20 text-sm font-semibold">Spaces<input key={h.spaces} name="spaces" inputMode="numeric" defaultValue={h.spaces} className="field" /></label>
               <button className="slab rounded-lg px-4 py-2.5 text-sm font-semibold">Save</button>
             </form>
+            )}
           </li>
         ))}
       </ul>
+      <NewListing />
     </>
   );
 }

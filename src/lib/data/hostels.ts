@@ -1,5 +1,5 @@
 // Entirely fictional listings for the prototype. Prices are GH₵ per bed for an academic year.
-export type Hostel = { id: string; name: string; campus: "UG" | "KNUST" | "UCC" | "UPSA"; area: string; km: number; price: number; extra: string; room: "Single" | "2 in a room" | "4 in a room"; spaces: number; facilities: string[]; updated: string };
+export type Hostel = { id: string; name: string; campus: "UG" | "KNUST" | "UCC" | "UPSA"; area: string; km: number; price: number; extra: string; room: "Single" | "2 in a room" | "4 in a room"; spaces: number; facilities: string[]; updated: string; rooms?: import("../domain/requests").RoomType[] };
 
 export const hostels: Hostel[] = [
   { id: "sample-akwaaba", name: "Akwaaba Lodge", campus: "UG", area: "Bawaleshie", km: 1.8, price: 6500, extra: "Electricity is billed separately", room: "2 in a room", spaces: 8, facilities: ["Wi-Fi", "Water tank", "Kitchen", "Security guard"], updated: "2026-12-20" },
