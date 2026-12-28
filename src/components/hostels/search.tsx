@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { BlockPicker } from "@/components/ui/block-picker";
 import { Select } from "@/components/ui/select";
-import { hostels } from "@/lib/data/hostels";
 import { Building, useList } from "./shared";
+import { useHostels } from "./store";
 
 const campuses = ["All", "UG", "KNUST", "UCC", "UPSA"] as const;
 const budgets = ["Any price", "Up to 5,000", "Up to 7,000", "Up to 10,000"] as const;
 const sorts = ["Nearest to campus", "Lowest price", "Recently updated"] as const;
 
 export function Search() {
+  const hostels = useHostels();
   const [campus, setCampus] = useState<(typeof campuses)[number]>("All");
   const [budget, setBudget] = useState<(typeof budgets)[number]>("Any price");
   const [sort, setSort] = useState<(typeof sorts)[number]>("Nearest to campus");

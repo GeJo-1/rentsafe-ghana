@@ -15,3 +15,9 @@ test("refuses full hostels and duplicates", () => {
   const list = createRequest([], hostel, "Reservation", "");
   assert.throws(() => createRequest(list, hostel, "Reservation", ""));
 });
+
+test("listing changes are validated", async () => {
+  const { checkListing } = await import("../src/lib/domain/requests.ts");
+  assert.throws(() => checkListing({ price: 0, spaces: 1 }));
+  assert.throws(() => checkListing({ price: 100, spaces: -1 }));
+});

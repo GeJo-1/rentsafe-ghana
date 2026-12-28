@@ -1,37 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
-import { hostels, type Hostel } from "@/lib/data/hostels";
+import { useState } from "react";
+import { requestStore, listingStore, useHostels } from "./store";
+import type { Hostel } from "@/lib/data/hostels";
 import { createRequest, nextSteps, type Request, type Step } from "@/lib/domain/requests";
 
-const KEY = "rs-requests";
-const none: Request[] = [];
-const listeners = new Set<() => void>();
-let current: Request[] | null = null;
-
-function read() {
-  if (!current) {
-    try {
-      current = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    } catch {
-      current = [];
-    }
-  }
-  return current!;
-}
-
-function save(next: Request[]) {
-  current = next;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {}
-  listeners.forEach((update) => update());
-}
-
-export function useRequests() {
-  return useSyncExternalStore((update) => { listeners.add(update); return () => void listeners.delete(update); }, read, () => none);
-}
+export const useRequests = () => requestStore.use();
 
 export function RequestForm({ hostel }: { hostel: Hostel }) {
   const list = useRequests();
@@ -40,7 +15,7 @@ export function RequestForm({ hostel }: { hostel: Hostel }) {
 
   function send(kind: Request["kind"]) {
     try {
-      save(createRequest(list, hostel, kind, message));
+      requestStore.save(createRequest(list, hostel, kind, message));
       setMessage("");
       setResult(`${kind} saved. Nothing was sent to anyone.`);
     } catch (error) {
@@ -70,11 +45,24 @@ const words: Record<Step, string> = { Replied: "Simulate a reply", Accepted: "Si
 
 export function RequestList() {
   const list = useRequests();
-  const move = (id: string, status: Step) => save(list.map((r) => (r.id === id ? { ...r, status } : r)));
+  const hostels = useHostels();
+  const changes = listingStore.use();
+  const [error, setError] = useState("");
+
+  function move(id: string, status: Step) {
+    const request = list.find((r) => r.id === id)!;
+    const hostel = hostels.find((h) => h.id === request.hostelId)!;
+    if (status === "Confirmed") {
+      if (!hostel.spaces) return setError("No spaces are left, so this cannot be confirmed.");
+      listingStore.save({ ...changes, [hostel.id]: { price: hostel.price, spaces: hostel.spaces - 1, updated: new Date().toISOString().slice(0, 10) } });
+    }
+    requestStore.save(list.map((r) => (r.id === id ? { ...r, status } : r)));
+  }
   if (!list.length) return <p className="mt-6 text-muted">No requests yet. <Link href="/hostels" className="font-semibold text-primary underline">Find a hostel</Link></p>;
 
   return (
     <ul className="mt-6 space-y-5">
+      {error && <li role="alert" className="text-sm font-semibold text-danger">{error}</li>}
       {[...list].reverse().map((r) => {
         const steps = nextSteps(r);
         return (
@@ -87,9 +75,9 @@ export function RequestList() {
               <span className="well rounded-full px-3 py-1 text-sm font-bold">{r.kind === "Reservation" && r.status === "Sent" ? "Requested" : r.status}</span>
             </div>
             {r.message && <p className="mt-2 text-sm">{r.message}</p>}
+            {r.reply && <p className="well mt-2 rounded-xl p-3 text-sm">Hostel: {r.reply}</p>}
             <div className="mt-4 flex flex-wrap gap-3">
               {steps.student.map((s) => <button key={s} type="button" onClick={() => move(r.id, s)} className="btn-3d rounded-lg px-3 py-2 text-sm font-semibold">{words[s]}</button>)}
-              {steps.operator.map((s) => <button key={s} type="button" onClick={() => move(r.id, s)} className="well rounded-lg border border-dashed border-line px-3 py-2 text-sm font-semibold">{words[s]}</button>)}
             </div>
           </li>
         );

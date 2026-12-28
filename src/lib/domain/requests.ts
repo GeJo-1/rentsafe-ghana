@@ -1,4 +1,4 @@
-export type Request = { id: string; hostelId: string; kind: "Enquiry" | "Reservation"; status: "Sent" | "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn"; message: string; at: string };
+export type Request = { id: string; hostelId: string; kind: "Enquiry" | "Reservation"; status: "Sent" | "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn"; message: string; at: string; reply?: string };
 
 export type Step = "Replied" | "Accepted" | "Declined" | "Confirmed" | "Withdrawn";
 
@@ -18,4 +18,12 @@ export function nextSteps(request: Request): { operator: Step[]; student: Step[]
   if (status === "Sent") return { operator: ["Accepted", "Declined"], student: ["Withdrawn"] };
   if (status === "Accepted") return { operator: [], student: ["Confirmed", "Withdrawn"] };
   return { operator: [], student: [] };
+}
+
+export type Listing = { price: number; spaces: number };
+
+export function checkListing({ price, spaces }: Listing): Listing {
+  if (!Number.isInteger(price) || price <= 0) throw new Error("Enter a price in whole cedis, above zero.");
+  if (!Number.isInteger(spaces) || spaces < 0) throw new Error("Spaces must be zero or more.");
+  return { price, spaces };
 }
