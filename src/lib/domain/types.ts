@@ -85,6 +85,7 @@ export type Invitation = { code: string; tenancyId: string; contact: string; sen
 
 export type Database = {
   invitations?: Invitation[];
+  connections?: { tenantId: string; to: string; note: string }[];
   messages?: Message[];
   muted?: Record<string, string[]>;
   seen?: Record<string, string>;

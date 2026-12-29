@@ -1,5 +1,8 @@
 "use client";
 
+import { tenantSession } from "@/components/tenant/session";
+import { registerTenant } from "@/lib/domain/rules";
+import { save, useDatabase } from "@/lib/data/store";
 import Link from "next/link";
 import { useState } from "react";
 import { AuthShell, validEmail } from "@/components/auth/shell";
@@ -9,6 +12,7 @@ const homes = { Tenant: "/tenant/dashboard", Landlord: "/landlord/dashboard", "P
 type Role = keyof typeof homes;
 
 export default function Register() {
+  const db = useDatabase();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("Tenant");
@@ -19,10 +23,10 @@ export default function Register() {
     return (
       <AuthShell title="Registration simulated">
         <p>
-          Thank you, {name.trim()}. No account was made. {role === "Student" ? "The student portal is not built yet." : "The demo shows a sample person, not your details."}
+          Thank you, {name.trim()}. {role === "Tenant" ? "A demo tenant account was saved in this browser." : "No account was made. The demo shows a sample account, not your details."}
         </p>
         <Link href={homes[role]} className="btn-3d mt-6 inline-block rounded-lg px-5 py-3 text-sm font-semibold">
-          {role === "Student" ? "See what is planned" : `Open the ${role.toLowerCase()} demo`}
+          {role === "Student" ? "Open the student pages" : `Open the ${role.toLowerCase()} demo`}
         </Link>
       </AuthShell>
     );
@@ -36,6 +40,15 @@ export default function Register() {
           e.preventDefault();
           if (!name.trim()) return setError("Enter your name.");
           if (!validEmail(email)) return setError("Enter an email address like name@example.com.");
+          if (role === "Tenant") {
+            try {
+              const made = registerTenant(db, name, email);
+              save(made.db);
+              tenantSession.save(made.id);
+            } catch (problem) {
+              return setError((problem as Error).message);
+            }
+          }
           setDone(true);
         }}
       >

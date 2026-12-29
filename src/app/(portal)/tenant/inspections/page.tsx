@@ -1,5 +1,9 @@
+"use client";
+
 import { Inspections } from "@/components/inspections/inspections";
+import { useTenantId } from "@/components/tenant/session";
 
 export default function Page() {
-  return <Inspections me="kofi" />;
+  const me = useTenantId();
+  return <Inspections key={me} me={me} />;
 }

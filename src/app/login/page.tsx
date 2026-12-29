@@ -1,3 +1,6 @@
+"use client";
+
+import { tenantSession } from "@/components/tenant/session";
 import Link from "next/link";
 import { AuthShell } from "@/components/auth/shell";
 import { IconTile, type IconName } from "@/components/icons";
@@ -17,7 +20,7 @@ export default function Login() {
       <ul className="mt-4 space-y-4">
         {accounts.map(([name, role, icon, href]) => (
           <li key={href}>
-            <Link href={href} className="group slab flex items-center gap-4 rounded-2xl p-4 transition hover:-translate-y-1">
+            <Link href={href} onClick={name === "Kofi Boateng" ? () => tenantSession.save("kofi") : undefined} className="group slab flex items-center gap-4 rounded-2xl p-4 transition hover:-translate-y-1">
               <IconTile name={icon} size={46} />
               <span>
                 <span className="block font-semibold">{name}</span>

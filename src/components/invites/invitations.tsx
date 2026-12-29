@@ -35,6 +35,10 @@ export function Invitations({ role }: { role: "landlord" | "manager" }) {
           Create a sample tenancy for Kofi
         </button>
       )}
+      {(db.connections ?? []).filter((c) => c.to === db.people.find((p) => p.id === me)?.contact).map((c) => {
+        const tenant = db.people.find((p) => p.id === c.tenantId)!;
+        return <p key={c.tenantId} className="well mt-3 rounded-xl p-3 text-sm"><strong>{tenant.name}</strong> ({tenant.contact}) asks to be connected: {c.note}. Create their tenancy, then invite that contact.</p>;
+      })}
       <p role="status" className="mt-3 text-sm font-semibold">{message}</p>
       <ul className="mt-3 space-y-4">
         {tenanciesFor(db, me).map((t) => {

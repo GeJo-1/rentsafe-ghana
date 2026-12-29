@@ -1,5 +1,6 @@
 "use client";
 
+import { tenantSession } from "@/components/tenant/session";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -51,7 +52,7 @@ export function Accept() {
       )}
       {status === "Accepted" && (
         <p className="mt-5 text-sm font-semibold">
-          Accepted. {tenancy.tenantId === "kofi" ? <Link href="/tenant/history" className="text-primary underline">Open your Tenant Portal</Link> : "An account record was created. This demo's Tenant Portal shows Kofi only."}
+          Accepted. <Link href="/tenant/history" onClick={() => tenantSession.save(tenancy.tenantId)} className="text-primary underline">Open your Tenant Portal</Link>
         </p>
       )}
     </>

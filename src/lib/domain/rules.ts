@@ -380,3 +380,30 @@ export function historyFor(db: Database, personId: string) {
   const mine = db.tenancies.filter((t) => t.tenantId === personId && t.invite !== "Sent").sort((a, b) => b.start.localeCompare(a.start));
   return { current: mine.filter((t) => !t.ended), previous: mine.filter((t) => t.ended) };
 }
+
+const cleanContact = (contact: string) => contact.trim().toLowerCase();
+
+export function registerTenant(db: Database, name: string, contact: string): { db: Database; id: string } {
+  const clean = cleanContact(contact);
+  if (!name.trim() || !clean) throw new Error("Enter your name and an email or phone number.");
+  if (db.people.some((p) => p.contact === clean)) throw new Error("An account already uses that contact. Sign in instead.");
+  const id = `person${db.people.length + 1}`;
+  return { id, db: { ...db, people: [...db.people, { id, name: name.trim(), role: "tenant", contact: clean }] } };
+}
+
+/** The account and its history stay the same; only the way to reach it changes. */
+export function changeContact(db: Database, personId: string, contact: string): Database {
+  const clean = cleanContact(contact);
+  if (!clean) throw new Error("Enter an email or phone number.");
+  if (db.people.some((p) => p.contact === clean && p.id !== personId)) throw new Error("Another account already uses that contact.");
+  return { ...db, people: db.people.map((p) => (p.id === personId ? { ...p, contact: clean } : p)) };
+}
+
+/** A request gives the landlord nothing but the tenant's name, contact and note. */
+export function requestConnection(db: Database, tenantId: string, landlordContact: string, note: string): Database {
+  const to = cleanContact(landlordContact);
+  if (!to || !note.trim()) throw new Error("Enter your landlord's contact and which home you rent.");
+  const requests = db.connections ?? [];
+  if (requests.some((r) => r.tenantId === tenantId && r.to === to)) throw new Error("You have already asked this landlord.");
+  return { ...db, connections: [...requests, { tenantId, to, note: note.trim() }] };
+}

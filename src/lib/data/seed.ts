@@ -3,8 +3,8 @@ import type { Database } from "../domain/types";
 // Fictional people and places.
 export const seed: Database = {
   people: [
-    { id: "ama", name: "Ama Owusu", role: "landlord" },
-    { id: "nana", name: "Nana Ofori", role: "landlord" },
+    { id: "ama", name: "Ama Owusu", role: "landlord", contact: "ama@example.com" },
+    { id: "nana", name: "Nana Ofori", role: "landlord", contact: "nana@example.com" },
     { id: "yaw", name: "Yaw Asante", role: "manager" },
     { id: "kofi", name: "Kofi Boateng", role: "tenant", contact: "kofi@example.com" },
     { id: "efua", name: "Efua Mensah", role: "tenant" },

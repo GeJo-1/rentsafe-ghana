@@ -1,5 +1,9 @@
+"use client";
+
 import { Issues } from "@/components/issues/issues";
+import { useTenantId } from "@/components/tenant/session";
 
 export default function Page() {
-  return <Issues me="kofi" />;
+  const me = useTenantId();
+  return <Issues key={me} me={me} />;
 }

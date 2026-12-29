@@ -1,5 +1,9 @@
+"use client";
+
 import { Library } from "@/components/documents/library";
+import { useTenantId } from "@/components/tenant/session";
 
 export default function Page() {
-  return <Library me="kofi" />;
+  const me = useTenantId();
+  return <Library key={me} me={me} />;
 }

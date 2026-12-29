@@ -1,5 +1,6 @@
 "use client";
 
+import { useTenantId } from "@/components/tenant/session";
 import { ActivityList } from "@/components/dashboard/activity-list";
 import { Panel } from "@/components/dashboard/panel";
 import { PaymentForm } from "@/components/dashboard/payment-form";
@@ -11,15 +12,15 @@ import { resetData, useDatabase } from "@/lib/data/store";
 import { cedis, day } from "@/lib/domain/format";
 import { activityFor, canRespond, historyFor, paidUpTo, statusOf, uncoveredFrom } from "@/lib/domain/rules";
 
-const ME = "kofi";
 const TODAY = "2026-12-26"; // the sample data is frozen at this date
 
 const colours = { "Awaiting acknowledgement": "text-warn", Acknowledged: "text-primary", Disputed: "text-danger", Corrected: "text-muted" };
 
 export default function TenantDashboard() {
   const db = useDatabase();
+  const ME = useTenantId();
   const tenancy = historyFor(db, ME).current[0];
-  if (!tenancy) return <p className="slab rounded-2xl p-6">You have no current tenancy. Your past records are under My rental history.</p>;
+  if (!tenancy) return <p className="slab rounded-2xl p-6">You have no current tenancy. Past records are under My rental history. Under My account you can ask a landlord to connect you.</p>;
   const unit = db.units.find((u) => u.id === tenancy.unitId)!;
   const property = db.properties.find((p) => p.id === unit.propertyId)!;
   const label = () => `${unit.name}, ${property.name}`;
@@ -44,7 +45,7 @@ export default function TenantDashboard() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">Welcome home, Kofi</h1>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Welcome home, {db.people.find((x) => x.id === ME)?.name.split(" ")[0]}</h1>
           <p className="mt-1 text-muted">
             {label()}, {property.area}. Sample data as at {day(TODAY)}.
           </p>

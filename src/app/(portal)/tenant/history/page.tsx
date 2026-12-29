@@ -1,5 +1,6 @@
 "use client";
 
+import { useTenantId } from "@/components/tenant/session";
 import { useState } from "react";
 import { TenancyRecord } from "@/components/record/tenancy-record";
 import { useDatabase } from "@/lib/data/store";
@@ -8,7 +9,8 @@ import { historyFor } from "@/lib/domain/rules";
 
 export default function Page() {
   const db = useDatabase();
-  const { current, previous } = historyFor(db, "kofi");
+  const me = useTenantId();
+  const { current, previous } = historyFor(db, me);
   const [chosen, setChosen] = useState("");
   const open = [...current, ...previous].find((t) => t.id === chosen) ?? current[0] ?? previous[0];
 
@@ -33,7 +35,7 @@ export default function Page() {
           </div>
         </section>
       ))}
-      {open && <div className="mt-8"><TenancyRecord key={open.id} me="kofi" tenancyId={open.id} /></div>}
+      {open && <div className="mt-8"><TenancyRecord key={open.id} me={me} tenancyId={open.id} /></div>}
     </>
   );
 }

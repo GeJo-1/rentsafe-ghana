@@ -1,5 +1,9 @@
+"use client";
+
 import { Settings } from "@/components/inbox/pages";
+import { useTenantId } from "@/components/tenant/session";
 
 export default function Page() {
-  return <Settings me="kofi" />;
+  const me = useTenantId();
+  return <Settings key={me} me={me} />;
 }

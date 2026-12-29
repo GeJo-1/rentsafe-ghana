@@ -1,5 +1,9 @@
+"use client";
+
 import { Notifications } from "@/components/inbox/pages";
+import { useTenantId } from "@/components/tenant/session";
 
 export default function Page() {
-  return <Notifications me="kofi" />;
+  const me = useTenantId();
+  return <Notifications key={me} me={me} />;
 }

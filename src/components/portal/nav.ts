@@ -15,7 +15,7 @@ export const nav: Record<Role, NavItem[]> = {
     item("Messages", "message", "/landlord/messages"), item("Notifications", "notification", "/landlord/notifications"), item("Team", "manager"), item("Settings", "settings", "/landlord/settings"),
   ],
   tenant: [
-    item("Dashboard", "dashboard", "/tenant/dashboard"), item("Property", "property"), item("Tenancy", "agreement", "/tenant/tenancy"), item("My rental history", "timeline", "/tenant/history"), item("Payments", "payment", "/tenant/pay"),
+    item("Dashboard", "dashboard", "/tenant/dashboard"), item("Property", "property"), item("Tenancy", "agreement", "/tenant/tenancy"), item("My rental history", "timeline", "/tenant/history"), item("My account", "tenant", "/tenant/profile"), item("Payments", "payment", "/tenant/pay"),
     item("Maintenance", "maintenance"), item("Inspections", "inspection", "/tenant/inspections"), item("Documents", "documents", "/tenant/documents"), item("Records", "shared"),
     item("Acknowledgements", "acknowledged"), item("Issues", "disputed", "/tenant/issues"), item("Complaint pack", "report", "/tenant/complaint"), item("Your rights", "security", "/rights"), item("Messages", "message", "/tenant/messages"), item("Notifications", "notification", "/tenant/notifications"),
     item("Settings", "settings", "/tenant/settings"),

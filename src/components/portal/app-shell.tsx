@@ -1,5 +1,6 @@
 "use client";
 
+import { useTenantId } from "@/components/tenant/session";
 import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -64,7 +65,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const role = (path.split("/")[1] in nav ? path.split("/")[1] : "landlord") as Role;
   const compact = useSyncExternalStore(subscribe, readFolded, () => false);
-  const person = useDatabase().people.find((p) => p.id === demoUser[role]);
+  const tenantId = useTenantId();
+  const person = useDatabase().people.find((p) => p.id === (role === "tenant" ? tenantId : demoUser[role]));
   const more = useRef<HTMLDialogElement>(null);
   const items = nav[role];
   const quick = ["Dashboard", role === "tenant" ? "Tenancy" : "Tenancies", "Payments", "Maintenance"].map((label) => items.find((i) => i.label === label)!);
