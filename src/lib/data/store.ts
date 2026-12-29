@@ -5,7 +5,7 @@ import type { Database } from "../domain/types";
 import { seed } from "./seed";
 
 // Stands in for the server. Supabase will replace this file, and the screens can stay as they are.
-const KEY = "rs-data-v2";
+const KEY = "rs-data-v3";
 let current: Database | null = null;
 const listeners = new Set<() => void>();
 

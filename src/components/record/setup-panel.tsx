@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Panel } from "@/components/dashboard/panel";
 import { IconTile } from "@/components/icons";
 import { MoneyInput } from "@/components/ui/money-input";
 import { save } from "@/lib/data/store";
 import { cedis } from "@/lib/domain/format";
-import { advanceInvite, setTerms } from "@/lib/domain/rules";
+import { setTerms } from "@/lib/domain/rules";
 import type { Database, Tenancy } from "@/lib/domain/types";
 
 type Props = { db: Database; me: string; tenancy: Tenancy; landlord: boolean };
@@ -40,11 +41,7 @@ export function SetupPanel({ db, me, tenancy, landlord }: Props) {
       <p className="text-sm">
         Invitation: <span className={`font-bold ${tenancy.invite === "Accepted" ? "text-primary" : "text-warn"}`}>{tenancy.invite ?? "Not sent"}</span>
       </p>
-      {editable && (
-        <button type="button" onClick={() => attempt(() => advanceInvite(db, me, tenancy.id), "Simulated. No message was sent.")} className="btn-3d mt-3 rounded-lg px-4 py-2 text-sm font-semibold print:hidden">
-          {tenancy.invite ? "Simulate tenant accepting" : "Send invitation"}
-        </button>
-      )}
+      {editable && <Link href="/landlord/invitations" className="btn-3d mt-3 inline-block rounded-lg px-4 py-2 text-sm font-semibold print:hidden">Invite from Tenant invitations</Link>}
 
       {editable ? (
         <form className="mt-5 space-y-4 print:hidden" onSubmit={(e) => { e.preventDefault(); attempt(() => setTerms(db, me, tenancy.id, { deposit: Math.round(Number(deposit) * 100), conditions: conditions.trim() }), "Terms saved."); }}>

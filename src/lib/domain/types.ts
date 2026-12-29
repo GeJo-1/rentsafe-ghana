@@ -1,7 +1,7 @@
 // The shapes of everything RentSafe stores. Money is in pesewas (GH₵ 1 = 100) to avoid rounding errors.
 export type Role = "landlord" | "tenant" | "manager";
 
-export type Person = { id: string; name: string; role: Role };
+export type Person = { id: string; name: string; role: Role; contact?: string };
 
 export type Property = { id: string; name: string; area: string; ownerId: string; managerId?: string };
 
@@ -18,6 +18,7 @@ export type Tenancy = {
   deposit?: number;
   conditions?: string;
   invite?: "Sent" | "Accepted";
+  ended?: boolean;
   agreement?: { name: string; data: string };
 };
 
@@ -80,7 +81,10 @@ export type Issue = { id: string; tenancyId: string; category: string; title: st
 
 export type Message = { id: string; tenancyId: string; by: string; at: string; text: string };
 
+export type Invitation = { code: string; tenancyId: string; contact: string; sentBy: string; sentAt: string; expires: string; status: "Sent" | "Accepted" | "Declined" | "Cancelled" };
+
 export type Database = {
+  invitations?: Invitation[];
   messages?: Message[];
   muted?: Record<string, string[]>;
   seen?: Record<string, string>;

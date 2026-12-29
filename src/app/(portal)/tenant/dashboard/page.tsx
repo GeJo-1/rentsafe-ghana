@@ -9,7 +9,7 @@ import { ReviewCard } from "@/components/dashboard/review-card";
 import { IconTile, type IconName } from "@/components/icons";
 import { resetData, useDatabase } from "@/lib/data/store";
 import { cedis, day } from "@/lib/domain/format";
-import { activityFor, canRespond, paidUpTo, statusOf, uncoveredFrom } from "@/lib/domain/rules";
+import { activityFor, canRespond, historyFor, paidUpTo, statusOf, uncoveredFrom } from "@/lib/domain/rules";
 
 const ME = "kofi";
 const TODAY = "2026-12-26"; // the sample data is frozen at this date
@@ -18,7 +18,8 @@ const colours = { "Awaiting acknowledgement": "text-warn", Acknowledged: "text-p
 
 export default function TenantDashboard() {
   const db = useDatabase();
-  const tenancy = db.tenancies.find((t) => t.tenantId === ME)!;
+  const tenancy = historyFor(db, ME).current[0];
+  if (!tenancy) return <p className="slab rounded-2xl p-6">You have no current tenancy. Your past records are under My rental history.</p>;
   const unit = db.units.find((u) => u.id === tenancy.unitId)!;
   const property = db.properties.find((p) => p.id === unit.propertyId)!;
   const label = () => `${unit.name}, ${property.name}`;

@@ -1,4 +1,4 @@
-import type { Database, DocCategory, Issue, IssueEvent, Payment, Response, Room, Tenancy } from "./types";
+import type { Database, DocCategory, Invitation, Issue, IssueEvent, Payment, Response, Room, Tenancy } from "./types";
 
 export const ADVANCE_LIMIT_MONTHS = 6;
 
@@ -331,4 +331,52 @@ export function noticesFor(db: Database, personId: string): Notice[] {
     .map((m) => ({ id: m.id, at: m.at, tenancyId: m.tenancyId, kind: "Messages", text: `${name(m.by)} sent a message` }));
   const muted = db.muted?.[personId] ?? [];
   return [...trail, ...mail].filter((n) => !muted.includes(n.kind)).sort((a, b) => b.at.localeCompare(a.at));
+}
+
+export function invitationStatus(invite: Invitation, now = new Date().toISOString()): Invitation["status"] | "Expired" {
+  return invite.status === "Sent" && invite.expires < now ? "Expired" : invite.status;
+}
+
+/** Sending again replaces any open invitation for the same tenancy. Simulated: nothing is delivered. */
+export function sendInvitation(db: Database, personId: string, tenancyId: string, contact: string, at = new Date().toISOString()): Database {
+  const tenancy = landlordOf(db, personId, tenancyId);
+  const clean = contact.trim().toLowerCase();
+  if (!clean) throw new Error("Enter the tenant's email or phone number.");
+  if (tenancy.invite === "Accepted" || tenancy.ended) throw new Error("This tenancy cannot be invited again.");
+  const invites = (db.invitations ?? []).map((i) => (i.tenancyId === tenancyId && i.status === "Sent" ? { ...i, status: "Cancelled" as const } : i));
+  const expires = new Date(Date.parse(at) + 14 * 86400000).toISOString();
+  const code = `INV-${invites.length + 1}-${tenancyId}`;
+  return replaceTenancy({ ...db, invitations: [...invites, { code, tenancyId, contact: clean, sentBy: personId, sentAt: at, expires, status: "Sent" }] }, { ...tenancy, invite: "Sent" });
+}
+
+export function cancelInvitation(db: Database, personId: string, code: string): Database {
+  const invite = db.invitations?.find((i) => i.code === code);
+  if (!invite || invite.status !== "Sent") throw new Error("Only an open invitation can be cancelled.");
+  landlordOf(db, personId, invite.tenancyId);
+  return { ...db, invitations: db.invitations!.map((i) => (i.code === code ? { ...i, status: "Cancelled" } : i)) };
+}
+
+/** The contact must match. A person who already has an account keeps it. This signs nothing. */
+export function answerInvitation(db: Database, code: string, contact: string, answer: "Accepted" | "Declined", at = new Date().toISOString()): Database {
+  const invite = db.invitations?.find((i) => i.code === code);
+  if (!invite || invitationStatus(invite, at) !== "Sent") throw new Error("This invitation is no longer open.");
+  if (contact.trim().toLowerCase() !== invite.contact) throw new Error("That does not match the contact this invitation was sent to.");
+  const next = { ...db, invitations: db.invitations!.map((i) => (i.code === code ? { ...i, status: answer } : i)) };
+  if (answer === "Declined") return next;
+  const tenancy = db.tenancies.find((t) => t.id === invite.tenancyId)!;
+  const account = db.people.find((p) => p.contact === invite.contact);
+  const people = account ? db.people : db.people.map((p) => (p.id === tenancy.tenantId ? { ...p, contact: invite.contact } : p));
+  return replaceTenancy({ ...next, people }, { ...tenancy, tenantId: account?.id ?? tenancy.tenantId, invite: "Accepted" });
+}
+
+/** Closes a tenancy. Nothing is deleted. */
+export function endTenancy(db: Database, personId: string, tenancyId: string, today: string): Database {
+  const tenancy = landlordOf(db, personId, tenancyId);
+  if (tenancy.ended) throw new Error("This tenancy has already ended.");
+  return replaceTenancy(db, { ...tenancy, ended: true, end: today < tenancy.start ? tenancy.start : today < tenancy.end ? today : tenancy.end });
+}
+
+export function historyFor(db: Database, personId: string) {
+  const mine = db.tenancies.filter((t) => t.tenantId === personId && t.invite !== "Sent").sort((a, b) => b.start.localeCompare(a.start));
+  return { current: mine.filter((t) => !t.ended), previous: mine.filter((t) => t.ended) };
 }

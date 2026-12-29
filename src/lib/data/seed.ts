@@ -6,7 +6,7 @@ export const seed: Database = {
     { id: "ama", name: "Ama Owusu", role: "landlord" },
     { id: "nana", name: "Nana Ofori", role: "landlord" },
     { id: "yaw", name: "Yaw Asante", role: "manager" },
-    { id: "kofi", name: "Kofi Boateng", role: "tenant" },
+    { id: "kofi", name: "Kofi Boateng", role: "tenant", contact: "kofi@example.com" },
     { id: "efua", name: "Efua Mensah", role: "tenant" },
     { id: "kwame", name: "Kwame Adjei", role: "tenant" },
     { id: "abena", name: "Abena Sarpong", role: "tenant" },
