@@ -1,5 +1,5 @@
+import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
-import { IconTile } from "@/components/icons";
 
 const groups: [string, [string, string][]][] = [
   ["Product", [["Features", "/#features"], ["How it works", "/#how-it-works"], ["Security", "/#security"], ["FAQs", "/#faq"], ["Rights and responsibilities", "/rights"]]],
@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="flex items-center gap-3 font-display text-xl font-bold">
-            <IconTile name="shared" size={34} /> RentSafe
+            <Logo />
           </p>
           <p className="mt-4 text-sm text-muted">Clear tenancy records for Ghana.</p>
         </div>

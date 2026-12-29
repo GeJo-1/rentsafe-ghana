@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -16,7 +17,7 @@ export function OperatorShell({ children }: { children: ReactNode }) {
   return (
     <div data-portal="operator" className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 space-y-2 border-r border-line bg-surface p-3 lg:block">
-        <Link href="/" className="mb-6 flex items-center gap-3 px-1 font-display text-xl font-bold"><IconTile name="shared" size={34} />RentSafe</Link>
+        <Link href="/" className="mb-6 flex items-center gap-3 px-1 font-display text-xl font-bold"><Logo /></Link>
         {items.map(([label, , icon, href]) => (
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-semibold ${path === href ? "slab" : "hover:bg-line/50"}`}>
             {path === href ? <IconTile name={icon} size={30} /> : <Icon name={icon} />}

@@ -1,9 +1,9 @@
 "use client";
 
+import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { IconTile } from "@/components/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { audiences } from "./audience-data";
 import { NavMenu } from "./nav-menu";
@@ -25,8 +25,7 @@ export function SiteHeader() {
 
   const brand = (
     <Link href="/" className="flex items-center gap-3 font-display text-xl font-bold">
-      <IconTile name="shared" size={34} />
-      RentSafe
+      <Logo />
     </Link>
   );
 

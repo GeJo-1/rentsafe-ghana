@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
@@ -70,8 +71,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const brand = (
     <Link href="/" className="flex items-center gap-3 font-display text-xl font-bold">
-      <IconTile name="shared" size={34} />
-      <span className={compact ? "lg:sr-only" : ""}>RentSafe</span>
+      <Logo compact={compact} />
     </Link>
   );
 
