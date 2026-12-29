@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { createStore } from "@/components/hostels/store";
-import { homes } from "@/lib/data/homes";
+import { useAllHomes } from "./store";
 
 type Interest = { id: string; homeId: string; kind: "Enquiry" | "Viewing request"; message: string; status: "Sent" | "Replied" | "Viewing agreed" | "Declined" };
 const store = createStore<Interest[]>("rs-home-interest", []);
@@ -30,6 +30,7 @@ export function InterestForm({ homeId }: { homeId: string }) {
 }
 
 export function InterestInbox() {
+  const homes = useAllHomes();
   const list = store.use().filter((i) => homes.find((h) => h.id === i.homeId)?.by === "Ama Owusu");
   const answer = (id: string, status: Interest["status"]) => store.save(store.read().map((i) => (i.id === id ? { ...i, status } : i)));
   if (!list.length) return <p className="mt-6 text-muted">No enquiries yet. Send one from a listing on Find a Home.</p>;

@@ -17,7 +17,6 @@ export function MoneyInput({ label, value, step, onChange }: Props) {
         <input
           id={id}
           inputMode="decimal"
-          required
           value={value}
           onChange={(event) => /^\d*\.?\d{0,2}$/.test(event.target.value) && onChange(event.target.value)}
           className="w-full min-w-0 bg-transparent text-lg font-bold tabular-nums outline-none"

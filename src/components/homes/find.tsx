@@ -8,12 +8,13 @@ import { useMedia } from "@/components/media/store";
 import { BlockPicker } from "@/components/ui/block-picker";
 import { MoneyInput } from "@/components/ui/money-input";
 import { Select } from "@/components/ui/select";
-import { homes, type Home } from "@/lib/data/homes";
+import { useAllHomes } from "./store";
+import { homes as samples, type Home } from "@/lib/data/homes";
 import { publicView } from "@/lib/domain/media";
 
 export const cedi = (n: number) => `GH₵ ${n.toLocaleString("en-GH")}`;
 const types = ["Any type", "Single room", "Chamber and hall", "Studio", "Apartment", "House"];
-const regions = ["All regions", ...new Set(homes.map((h) => h.region))];
+const regions = ["All regions", ...new Set(samples.map((h) => h.region))];
 const sorts = ["Recently updated", "Lowest price", "Highest price"];
 const options = (list: string[]) => list.map((value) => ({ value, icon: "property" as const }));
 const toggle = (on: boolean) => `rounded-lg px-3 py-2 text-sm font-semibold ${on ? "btn-3d" : "slab"}`;
@@ -25,6 +26,7 @@ function Cover({ home }: { home: Home }) {
 }
 
 export function Find() {
+  const homes = useAllHomes().filter((h) => h.status === "Published");
   const [f, setF] = useState(blank);
   const set = (change: Partial<typeof blank>) => setF({ ...f, ...change });
   const [saved, save] = useList("rs-home-saved");

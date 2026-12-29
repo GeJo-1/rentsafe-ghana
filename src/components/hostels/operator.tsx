@@ -9,7 +9,7 @@ import { listingStore, requestStore, useHostels } from "./store";
 
 const words: Partial<Record<Step, string>> = { Replied: "Send reply", Accepted: "Accept", Declined: "Decline" };
 
-export function OperatorDashboard() {
+export function OperatorDashboard({ section }: { section: "overview" | "requests" | "listings" }) {
   const list = useHostels();
   const requests = requestStore.use();
   const changes = listingStore.use();
@@ -29,6 +29,20 @@ export function OperatorDashboard() {
   return (
     <>
       <p role="status" className="mt-4 text-sm font-semibold">{message}</p>
+      {section === "overview" && (
+        <ul className="grid gap-5 sm:grid-cols-3">
+          {([["message", "Waiting requests", waiting.length, "/operator/requests"], ["property", "Listings", list.length, "/operator/hostels"], ["unit", "Open spaces", list.reduce((n, h) => n + h.spaces, 0), "/operator/hostels"]] as const).map(([icon, label, value, href]) => (
+            <li key={label}>
+              <Link href={href} className="group slab block rounded-2xl p-5">
+                <IconTile name={icon} size={46} />
+                <span className="mt-3 block font-display text-4xl font-bold">{value}</span>
+                <span className="text-sm font-semibold">{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {section === "requests" && (
       <section className="slab mt-4 rounded-3xl p-5">
         <h2 className="font-display text-xl font-semibold">Waiting for you ({waiting.length})</h2>
         {waiting.length === 0 && <p className="mt-2 text-sm text-muted">No open requests. Send one from a hostel page.</p>}
@@ -50,8 +64,10 @@ export function OperatorDashboard() {
           ))}
         </ul>
       </section>
+      )}
+      {section === "listings" && (
+      <>
 
-      <Link href="/operator/media" className="btn-3d mt-6 inline-block rounded-lg px-5 py-3 text-sm font-semibold">Manage photos and video</Link>
       <h2 className="mt-8 font-display text-2xl font-bold">Listings</h2>
       <ul className="mt-4 grid gap-6 sm:grid-cols-2">
         {list.map((h) => (
@@ -85,6 +101,8 @@ export function OperatorDashboard() {
         ))}
       </ul>
       <NewListing />
+      </>
+      )}
     </>
   );
 }
