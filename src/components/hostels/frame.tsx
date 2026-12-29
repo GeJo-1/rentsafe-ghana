@@ -5,20 +5,22 @@ import { StudentNav } from "./student-nav";
 
 export function HostelFrame({ children }: { children: ReactNode }) {
   return (
-    <>
+    <div className="pb-20 lg:pb-0">
       <Suspense>
         <SiteHeader />
       </Suspense>
-      <main className="mx-auto max-w-6xl px-5 py-10">
-        <p className="rounded-xl border-2 border-warn p-3 text-sm font-semibold text-warn">
-          Prototype with invented listings. These hostels do not exist. Nothing has been assessed, and there are no reviews.
-        </p>
+      <div className="mx-auto flex max-w-7xl gap-8 px-5">
         <Suspense>
           <StudentNav />
         </Suspense>
-        {children}
-      </main>
+        <main className="min-w-0 flex-1 py-8">
+          <p className="rounded-xl border-2 border-warn p-3 text-sm font-semibold text-warn">
+            Prototype with invented listings. These hostels do not exist. Nothing has been assessed, and there are no reviews.
+          </p>
+          {children}
+        </main>
+      </div>
       <SiteFooter />
-    </>
+    </div>
   );
 }
