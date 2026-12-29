@@ -7,6 +7,7 @@ import { Icon, IconTile, type IconName } from "@/components/icons";
 const items: [string, string, IconName, string?][] = [
   ["Dashboard", "Home", "dashboard", "/student/dashboard"], ["Find hostels", "Find", "property", "/hostels"], ["Saved hostels", "Saved", "evidence", "/student/saved"],
   ["Compare hostels", "Compare", "shared", "/hostels#compare"], ["Enquiries and reservations", "Requests", "message", "/student/requests"],
+  ["Payments and receipts", "Pay", "payment", "/student/payments"],
   ["Explore map", "Map", "inspection"], ["Reviews", "Reviews", "acknowledged"], ["Reports", "Reports", "disputed"], ["My profile", "Profile", "tenant"],
   ["Notifications", "Alerts", "notification"], ["Settings", "Settings", "settings"], ["Help and support", "Help", "documents"],
 ];

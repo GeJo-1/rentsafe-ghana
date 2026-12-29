@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const items: [string, string, IconName, string][] = [
   ["Overview", "Home", "dashboard", "/operator/dashboard"], ["Requests", "Requests", "message", "/operator/requests"],
-  ["Hostels and rooms", "Hostels", "property", "/operator/hostels"], ["Photos and video", "Photos", "inspection", "/operator/media"],
+  ["Hostels and rooms", "Hostels", "property", "/operator/hostels"], ["Photos and video", "Photos", "inspection", "/operator/media"], ["Payments", "Payments", "payment", "/operator/payments"],
 ];
 
 export function OperatorShell({ children }: { children: ReactNode }) {
@@ -37,7 +37,7 @@ export function OperatorShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <nav aria-label="Operator" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-surface pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+      <nav aria-label="Operator" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-surface pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
         {items.map(([, short, icon, href]) => (
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`flex flex-col items-center gap-1 text-[11px] font-semibold ${path === href ? "text-primary" : ""}`}><Icon name={icon} />{short}</Link>
         ))}

@@ -79,7 +79,8 @@ export function RequestList() {
             {r.message && <p className="mt-2 text-sm">{r.message}</p>}
             {r.reply && <p className="well mt-2 rounded-xl p-3 text-sm">Hostel: {r.reply}</p>}
             <div className="mt-4 flex flex-wrap gap-3">
-              {steps.student.map((s) => <button key={s} type="button" onClick={() => move(r.id, s)} className="btn-3d rounded-lg px-3 py-2 text-sm font-semibold">{words[s]}</button>)}
+              {steps.student.includes("Confirmed") && <Link href="/student/payments" className="btn-3d rounded-lg px-3 py-2 text-sm font-semibold">Pay to confirm</Link>}
+              {steps.student.filter((s) => s !== "Confirmed").map((s) => <button key={s} type="button" onClick={() => move(r.id, s)} className="btn-3d rounded-lg px-3 py-2 text-sm font-semibold">{words[s]}</button>)}
             </div>
           </li>
         );
