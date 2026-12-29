@@ -12,7 +12,7 @@ export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   const people = audiences.slice(0, 5).map((x) => [x.short, x.href]);
-  const others = [["Support", "/rental-support"], ["Rights", "/rights"], ["About", "/about"], ["Partnerships", "/partnerships"]];
+  const others = [["Find a Home", "/find-a-home"], ["Support", "/rental-support"], ["Rights", "/rights"], ["About", "/about"], ["Partnerships", "/partnerships"]];
   const links = [...people, ...others];
 
   // Close the mobile menu if the window grows to desktop size.

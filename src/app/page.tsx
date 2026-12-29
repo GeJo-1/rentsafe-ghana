@@ -1,5 +1,6 @@
 import { Audiences } from "@/components/marketing/audiences";
 import { Beyond } from "@/components/marketing/beyond";
+import { Discover } from "@/components/marketing/discover";
 import { Choose } from "@/components/marketing/choose";
 import { Assessment, ForOperators } from "@/components/marketing/operators";
 import { Closing } from "@/components/marketing/closing";
@@ -17,6 +18,7 @@ export default function Home() {
       <main className="overflow-x-clip">
         <Hero />
         <Choose />
+        <Discover />
         <Problem />
         <Features />
         <HowItWorks />

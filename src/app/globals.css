@@ -221,3 +221,14 @@ html:has(dialog[open]) {
   aside, header, nav, dialog { display: none !important; }
   .rise { animation: none; }
 }
+
+/* Each portal has its own colour, so you always know where you are. */
+[data-portal="tenant"] { --primary: #1d5c8f; --edge-primary: #123d60; --tile: #1d6fa8; }
+[data-portal="manager"] { --primary: #5b4a9e; --edge-primary: #3b2f6b; --tile: #6c58b8; }
+[data-portal="operator"] { --primary: #8a4b14; --edge-primary: #5c310b; --tile: #b0621d; }
+:root[data-theme="dark"] [data-portal="tenant"] { --primary: #6bb8ee; --edge-primary: #2b6c99; }
+:root[data-theme="dark"] [data-portal="manager"] { --primary: #b4a4f2; --edge-primary: #6653a8; }
+:root[data-theme="dark"] [data-portal="operator"] { --primary: #f0ab6a; --edge-primary: #9a5a22; }
+.icon-tile {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--tile, #0f8a68), white 22%), var(--tile, #0f8a68) 50%, color-mix(in srgb, var(--tile, #0f8a68), black 28%));
+}

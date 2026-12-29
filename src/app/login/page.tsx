@@ -6,6 +6,7 @@ const accounts: [string, string, IconName, string][] = [
   ["Ama Owusu", "Landlord", "landlord", "/landlord/dashboard"],
   ["Kofi Boateng", "Tenant", "tenant", "/tenant/dashboard"],
   ["Yaw Asante", "Property manager", "manager", "/manager/dashboard"],
+  ["Demo student", "Student", "unit", "/student/dashboard"],
   ["Demo operator", "Hostel operator", "property", "/operator/dashboard"],
 ];
 

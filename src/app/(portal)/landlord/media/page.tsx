@@ -1,6 +1,7 @@
 "use client";
 
 import { MediaStudio } from "@/components/media/studio";
+import { homes } from "@/lib/data/homes";
 import { useDatabase } from "@/lib/data/store";
 
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
     { label: `${p.name}: building and grounds`, owner: `property:${p.id}` },
     ...db.units.filter((u) => u.propertyId === p.id).map((u) => ({ label: `${p.name}: ${u.name}`, owner: `unit:${u.id}` })),
   ]);
+  spaces.push(...homes.filter((h) => h.by === "Ama Owusu").map((h) => ({ label: `Listing: ${h.title}`, owner: `home:${h.id}` })));
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="font-display text-3xl font-bold">Property photos and video</h1>

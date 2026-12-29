@@ -5,7 +5,7 @@ import { hostels, type Hostel } from "@/lib/data/hostels";
 import { summarise, type Listing, type Request } from "@/lib/domain/requests";
 
 // A value kept in this browser and shared by every component that reads it.
-function createStore<T>(key: string, fallback: T) {
+export function createStore<T>(key: string, fallback: T) {
   const listeners = new Set<() => void>();
   let current: T | undefined;
   const read = () => {

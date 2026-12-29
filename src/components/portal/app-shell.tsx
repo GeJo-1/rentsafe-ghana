@@ -57,17 +57,7 @@ function Item({ item, path, compact, onPick }: { item: NavItem; path: string; co
   );
 }
 
-function RoleSwitch({ role }: { role: Role }) {
-  return (
-    <nav aria-label="Demo role" className="well inline-flex rounded-full border border-line p-1">
-      {(Object.keys(nav) as Role[]).map((option) => (
-        <Link key={option} href={`/${option}/dashboard`} aria-current={option === role ? "true" : undefined} className={`rounded-full px-3 py-1.5 text-sm font-medium capitalize ${option === role ? "btn-3d" : "text-muted"}`}>
-          {option}
-        </Link>
-      ))}
-    </nav>
-  );
-}
+const names: Record<Role, string> = { landlord: "Landlord portal", tenant: "Tenant portal", manager: "Property manager portal" };
 
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -86,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen">
+    <div data-portal={role} className="flex min-h-screen">
       <aside className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-300 lg:flex ${compact ? "w-20" : "w-64"}`}>
         <div className="flex h-16 items-center justify-center px-3">{brand}</div>
         <nav aria-label="Portal" className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
@@ -103,7 +93,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="min-w-0 flex-1 pb-24 lg:pb-0">
         <header className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-line bg-bg/85 px-5 py-2 backdrop-blur">
           <div className="lg:hidden">{brand}</div>
-          <RoleSwitch role={role} />
+          <div className="flex items-center gap-3">
+            <p className="font-display font-bold text-primary">{names[role]}</p>
+            <Link href="/login" className="slab rounded-lg px-3 py-1.5 text-xs font-semibold">Switch account</Link>
+          </div>
           <p className="hidden text-sm text-muted md:block">
             Demo view: <span className="font-semibold text-ink">{person?.name}</span>
           </p>
