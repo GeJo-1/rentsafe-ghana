@@ -14,8 +14,9 @@ const regions = ["Greater Accra", "Ashanti", "Western", "Central", "Eastern", "N
 const options = <T extends string>(list: T[]) => list.map((value) => ({ value, icon: "property" as const }));
 const empty = { title: "", area: "", rent: "", deposit: "" };
 
-export function MyListings() {
-  const mine = listingsStore.use();
+export function MyListings({ by = "Ama Owusu" }: { by?: string }) {
+  const all = listingsStore.use();
+  const mine = all.filter((h) => h.by === by);
   const [text, setText] = useState(empty);
   const [type, setType] = useState<Home["type"]>("Apartment");
   const [region, setRegion] = useState(regions[0]);
@@ -24,7 +25,7 @@ export function MyListings() {
   const [furnished, setFurnished] = useState("Unfurnished");
   const [parking, setParking] = useState("No parking");
   const [message, setMessage] = useState("");
-  const setStatus = (id: string, status: Status) => listingsStore.save(mine.map((h) => (h.id === id ? { ...h, status, updated: new Date().toISOString().slice(0, 10) } : h)));
+  const setStatus = (id: string, status: Status) => listingsStore.save(all.map((h) => (h.id === id ? { ...h, status, updated: new Date().toISOString().slice(0, 10) } : h)));
   const small = "slab rounded-lg px-3 py-2 text-sm font-semibold";
 
   return (
@@ -39,7 +40,7 @@ export function MyListings() {
               {h.status === "Published" && <button type="button" className={small} onClick={() => setStatus(h.id, "Rented")}>Mark rented</button>}
               {h.status !== "Withdrawn" && <button type="button" className={small} onClick={() => setStatus(h.id, "Withdrawn")}>Withdraw</button>}
               <Link href={`/rentals/${h.id}`} className={small}>Preview</Link>
-              <Link href="/landlord/media" className={small}>Add photos</Link>
+              <Link href={by === "Yaw Asante" ? "/manager/media" : "/landlord/media"} className={small}>Add photos</Link>
             </div>
           </li>
         ))}
@@ -51,14 +52,14 @@ export function MyListings() {
         onSubmit={(e) => {
           e.preventDefault();
           const listing = {
-            id: `mine-${mine.length + 1}`, title: text.title.trim(), area: text.area.trim(), type, region, beds, baths,
+            id: `mine-${all.length + 1}`, title: text.title.trim(), area: text.area.trim(), type, region, beds, baths,
             rent: text.rent ? Number(text.rent) : NaN, deposit: Number(text.deposit || 0), advance: 6,
             charges: "Ask the landlord about utility charges", furnished: furnished === "Furnished", parking: parking === "Parking",
-            available: "Available now", by: "Ama Owusu", updated: new Date().toISOString().slice(0, 10), status: "Draft" as const,
+            available: "Available now", by, updated: new Date().toISOString().slice(0, 10), status: "Draft" as const,
           };
           try {
             checkHome(listing);
-            listingsStore.save([...mine, listing]);
+            listingsStore.save([...all, listing]);
             setText(empty);
             setMessage("Saved as a draft. Publish it to show it on Find a Home.");
           } catch (error) {

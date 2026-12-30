@@ -29,9 +29,9 @@ export function InterestForm({ homeId }: { homeId: string }) {
   );
 }
 
-export function InterestInbox() {
+export function InterestInbox({ by = "Ama Owusu" }: { by?: string }) {
   const homes = useAllHomes();
-  const list = store.use().filter((i) => homes.find((h) => h.id === i.homeId)?.by === "Ama Owusu");
+  const list = store.use().filter((i) => homes.find((h) => h.id === i.homeId)?.by === by);
   const answer = (id: string, status: Interest["status"]) => store.save(store.read().map((i) => (i.id === id ? { ...i, status } : i)));
   if (!list.length) return <p className="mt-6 text-muted">No enquiries yet. Send one from a listing on Find a Home.</p>;
   return (
