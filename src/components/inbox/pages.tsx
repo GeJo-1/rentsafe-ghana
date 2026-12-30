@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { ResetDemo } from "@/components/demo/reset";
+import { useState } from "react";
 import { IconTile } from "@/components/icons";
 import { Select } from "@/components/ui/select";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { resetData, save, useDatabase } from "@/lib/data/store";
+import { save, useDatabase } from "@/lib/data/store";
 import { day } from "@/lib/domain/format";
 import { noticesFor, sendMessage, tenanciesFor } from "@/lib/domain/rules";
 import type { Database } from "@/lib/domain/types";
@@ -86,7 +87,6 @@ export function Messages({ me }: { me: string }) {
 
 export function Settings({ me }: { me: string }) {
   const db = useDatabase();
-  const confirm = useRef<HTMLDialogElement>(null);
   const muted = db.muted?.[me] ?? [];
 
   return (
@@ -110,17 +110,7 @@ export function Settings({ me }: { me: string }) {
           );
         })}
       </section>
-      <button type="button" onClick={() => confirm.current?.showModal()} className="slab rounded-lg px-4 py-2 text-sm font-semibold text-danger">
-        Reset demo data
-      </button>
-      <dialog ref={confirm} aria-label="Reset demo data" className="m-auto w-[min(24rem,92vw)] rounded-3xl border border-line bg-surface p-6 text-ink backdrop:bg-black/60">
-        <p className="font-display text-xl font-semibold">Reset all demo data?</p>
-        <p className="mt-2 text-sm text-muted">Everything added in this browser will be removed.</p>
-        <div className="mt-5 flex gap-3">
-          <button type="button" onClick={() => { resetData(); confirm.current?.close(); }} className="btn-3d rounded-lg px-4 py-2 text-sm font-semibold">Reset</button>
-          <button type="button" autoFocus onClick={() => confirm.current?.close()} className="slab rounded-lg px-4 py-2 text-sm font-semibold">Cancel</button>
-        </div>
-      </dialog>
+      <ResetDemo />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ResetDemo } from "@/components/demo/reset";
 import { useTenantId } from "@/components/tenant/session";
 import { ActivityList } from "@/components/dashboard/activity-list";
 import { Panel } from "@/components/dashboard/panel";
@@ -8,7 +9,7 @@ import { RentCover } from "@/components/dashboard/rent-cover";
 import { RepairForm } from "@/components/dashboard/repair-form";
 import { ReviewCard } from "@/components/dashboard/review-card";
 import { IconTile, type IconName } from "@/components/icons";
-import { resetData, useDatabase } from "@/lib/data/store";
+import { useDatabase } from "@/lib/data/store";
 import { cedis, day } from "@/lib/domain/format";
 import { activityFor, canRespond, historyFor, paidUpTo, statusOf, uncoveredFrom } from "@/lib/domain/rules";
 
@@ -148,9 +149,7 @@ export default function TenantDashboard() {
             <ActivityList db={db} entries={activityFor(db, ME).slice(0, 5)} label={label} />
           </Panel>
 
-          <button type="button" onClick={resetData} className="slab rounded-lg px-4 py-2 text-sm font-semibold">
-            Reset demo data
-          </button>
+          <ResetDemo />
         </div>
       </div>
     </>

@@ -1,12 +1,13 @@
 "use client";
 
+import { ResetDemo } from "@/components/demo/reset";
 import { ActivityList } from "@/components/dashboard/activity-list";
 import { Panel } from "@/components/dashboard/panel";
 import { RentCover } from "@/components/dashboard/rent-cover";
 import { RepairList } from "@/components/dashboard/repair-list";
 import { ReviewCard } from "@/components/dashboard/review-card";
 import { IconTile, type IconName } from "@/components/icons";
-import { resetData, useDatabase } from "@/lib/data/store";
+import { useDatabase } from "@/lib/data/store";
 import { day } from "@/lib/domain/format";
 import { activityFor, canRespond, isActive, statusOf, tenanciesFor } from "@/lib/domain/rules";
 
@@ -108,9 +109,7 @@ export default function ManagerDashboard() {
           <Panel title="Recent activity">
             <ActivityList db={db} entries={trail.slice(0, 5)} label={label} />
           </Panel>
-          <button type="button" onClick={resetData} className="slab rounded-lg px-4 py-2 text-sm font-semibold">
-            Reset demo data
-          </button>
+          <ResetDemo />
         </div>
       </div>
     </>
