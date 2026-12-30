@@ -8,8 +8,8 @@ const items: [string, string, IconName, string?][] = [
   ["Dashboard", "Home", "dashboard", "/student/dashboard"], ["Find hostels", "Find", "property", "/hostels"], ["Saved hostels", "Saved", "evidence", "/student/saved"],
   ["Compare hostels", "Compare", "shared", "/hostels#compare"], ["Enquiries and reservations", "Requests", "message", "/student/requests"],
   ["Payments and receipts", "Pay", "payment", "/student/payments"],
-  ["Explore map", "Map", "inspection"], ["Reviews", "Reviews", "acknowledged"], ["Reports", "Reports", "disputed"], ["My profile", "Profile", "tenant"],
-  ["Notifications", "Alerts", "notification"], ["Settings", "Settings", "settings"], ["Help and support", "Help", "documents"],
+  ["Explore map", "Map", "inspection", "/student/map"], ["Reviews", "Reviews", "acknowledged", "/student/reviews"], ["Reports", "Reports", "disputed", "/student/reports"], ["My profile", "Profile", "tenant", "/student/profile"],
+  ["Notifications", "Alerts", "notification", "/student/notifications"], ["Settings", "Settings", "settings", "/student/settings"], ["Help and support", "Help", "documents", "/student/help"],
 ];
 
 export function StudentNav() {
@@ -31,6 +31,9 @@ export function StudentNav() {
             </span>
           ),
         )}
+      </nav>
+      <nav aria-label="More student pages" className="order-last flex w-full flex-wrap gap-2 pt-4 lg:hidden">
+        {items.slice(5).map(([label, , , href]) => <Link key={label} href={href!} className="slab rounded-lg px-3 py-2 text-xs font-semibold">{label}</Link>)}
       </nav>
       <nav aria-label="Student quick links" className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-line bg-surface px-1 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
         {items.slice(0, 5).map(([label, short, icon, href]) => (

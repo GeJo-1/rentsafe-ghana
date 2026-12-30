@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Gallery } from "@/components/media/gallery";
+import { ReviewList } from "@/components/student/screens";
 import { RequestForm } from "./requests";
 import { Building } from "./shared";
 import { useHostels } from "./store";
@@ -36,6 +37,8 @@ export function LiveDetails({ id }: { id: string }) {
       <ul className="mt-3 flex flex-wrap gap-3">
         {h.facilities.map((f) => <li key={f} className="slab rounded-lg px-3 py-2 text-sm font-semibold">{f}</li>)}
       </ul>
+      <h2 className="mt-6 font-display text-xl font-semibold">Reviews</h2>
+      <ReviewList hostelId={h.id} />
       <RequestForm hostel={h} />
       <Link href="/hostels" className="btn-3d mt-8 inline-block rounded-lg px-5 py-3 text-sm font-semibold">Back to search</Link>
     </article>

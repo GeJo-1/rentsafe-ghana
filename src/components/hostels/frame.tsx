@@ -9,13 +9,13 @@ export function HostelFrame({ children }: { children: ReactNode }) {
       <Suspense>
         <SiteHeader />
       </Suspense>
-      <div className="mx-auto flex max-w-7xl gap-8 px-5">
+      <div className="mx-auto flex max-w-7xl flex-wrap gap-x-8 px-5 lg:flex-nowrap">
         <Suspense>
           <StudentNav />
         </Suspense>
         <main className="min-w-0 flex-1 py-8">
           <p className="rounded-xl border-2 border-warn p-3 text-sm font-semibold text-warn">
-            Prototype with invented listings. These hostels do not exist. Nothing has been assessed, and there are no reviews.
+            Prototype with invented listings. These hostels do not exist. Nothing has been assessed. Reviews are demo entries you add yourself.
           </p>
           {children}
         </main>

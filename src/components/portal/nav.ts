@@ -22,7 +22,7 @@ export const nav: Record<Role, NavItem[]> = {
   ],
   manager: [
     item("Dashboard", "dashboard", "/manager/dashboard"), item("Properties", "property", "/manager/properties"), item("Listings", "documents", "/manager/listings"), item("Enquiries", "message", "/manager/enquiries"), item("Photos and video", "inspection", "/manager/media"), item("Units", "unit", "/manager/units"), item("Tenants", "tenant", "/manager/tenants"),
-    item("Tenant invitations", "tenant", "/manager/invitations"), item("Tenancies", "agreement"), item("Payments", "payment", "/manager/payments"), item("Maintenance", "maintenance", "/manager/maintenance"), item("Inspections", "inspection", "/manager/inspections"),
+    item("Tenant invitations", "tenant", "/manager/invitations"), item("Tenancies", "agreement", "/manager/tenancies"), item("Payments", "payment", "/manager/payments"), item("Maintenance", "maintenance", "/manager/maintenance"), item("Inspections", "inspection", "/manager/inspections"),
     item("Documents", "documents", "/manager/documents"), item("Issues", "disputed", "/manager/issues"), item("Reports", "report", "/manager/reports"), item("Activity", "timeline", "/manager/activity"),
     item("Team", "manager", "/manager/team"), item("Permissions", "security", "/manager/permissions"), item("Settings", "settings", "/manager/settings"),
   ],

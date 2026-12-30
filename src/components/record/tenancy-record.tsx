@@ -82,7 +82,7 @@ export function TenancyRecord({ me, tenancyId }: { me: string; tenancyId: string
         {tenant.name}, {day(tenancy.start)} to {day(tenancy.end)}, {cedis(tenancy.monthlyRent)} a month. Sample data.
       </p>
 
-      {side === "landlord" && (
+      {me === "ama" && (
         <nav aria-label="Choose tenancy" className="mt-5 flex flex-wrap gap-3 print:hidden">
           {tenanciesFor(db, me).map((t) => (
             <Link key={t.id} href={`/landlord/tenancies/${t.id}`} className={`rounded-lg px-4 py-2 text-sm font-semibold ${t.id === tenancyId ? "btn-3d" : "slab"}`}>
