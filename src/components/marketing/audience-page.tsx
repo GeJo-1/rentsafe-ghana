@@ -29,6 +29,9 @@ export function AudiencePage({ href }: { href: string }) {
             </li>
           ))}
         </ol>
+        {page.href !== "/rental-support" && (
+          <p className="well mt-8 rounded-2xl p-4 text-sm"><strong>Payments:</strong> simulated in the demo, with sample receipts. Live online payments are upcoming.</p>
+        )}
       </main>
       <SiteFooter />
     </>

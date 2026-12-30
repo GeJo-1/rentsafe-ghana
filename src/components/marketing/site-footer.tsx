@@ -4,7 +4,7 @@ import Link from "next/link";
 const groups: [string, [string, string][]][] = [
   ["Product", [["Features", "/#features"], ["How it works", "/#how-it-works"], ["Security", "/#security"], ["FAQs", "/#faq"], ["Rights and responsibilities", "/rights"]]],
   ["Who it is for", [["Student Accommodation", "/students"], ["For Hostel Operators", "/hostel-operators"], ["For Tenants", "/tenants"], ["For Landlords", "/landlords"], ["For Property Managers", "/property-managers"], ["Rental Support", "/rental-support"]]],
-  ["Company", [["About", "/about"], ["Partnerships", "/partnerships"], ["Contact", "/coming-soon"], ["Privacy Policy", "/coming-soon"], ["Terms of Service", "/coming-soon"]]],
+  ["Company", [["About", "/about"], ["Partnerships", "/partnerships"], ["Help", "/help"], ["Contact", "/contact"], ["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"]]],
 ];
 
 export function SiteFooter() {

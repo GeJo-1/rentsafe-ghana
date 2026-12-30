@@ -3,6 +3,7 @@ import { Beyond } from "@/components/marketing/beyond";
 import { Discover } from "@/components/marketing/discover";
 import { Choose } from "@/components/marketing/choose";
 import { Assessment, ForOperators } from "@/components/marketing/operators";
+import { Payments } from "@/components/marketing/payments";
 import { Closing } from "@/components/marketing/closing";
 import { Features } from "@/components/marketing/features";
 import { Hero } from "@/components/marketing/hero";
@@ -26,6 +27,7 @@ export default function Home() {
         <Beyond />
         <ForOperators />
         <Assessment />
+        <Payments />
         <Closing />
       </main>
       <SiteFooter />
